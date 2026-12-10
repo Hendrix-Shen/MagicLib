@@ -28,9 +28,12 @@ import org.jetbrains.annotations.NotNull;
 
 import net.minecraft.ReportedException;
 import net.minecraft.server.Bootstrap;
-import net.minecraft.util.Mth;
 
 // CHECKSTYLE.OFF: ImportOrder
+//#if MC < 26.4
+import net.minecraft.util.Mth;
+//#endif
+
 //#if MC > 12101
 //$$ import net.minecraft.TracingExecutor;
 //#endif
@@ -76,7 +79,7 @@ public class ThreadTweaker {
         // CHECKSTYLE.ON: Indentation
         AtomicInteger atomicInteger = new AtomicInteger(1);
         @SuppressWarnings("unused")
-        ExecutorService executorService = new ForkJoinPool(Mth.clamp(counter, 1, 0x7fff), forkJoinPool -> {
+        ExecutorService executorService = new ForkJoinPool(ThreadTweaker.clamp(counter, 1, 0x7fff), forkJoinPool -> {
             //#if MC > 11502
             String workerName = "Worker-" + name + "-" + atomicInteger.getAndIncrement();
             //#else
@@ -162,7 +165,7 @@ public class ThreadTweaker {
     public static int getBootstrapPriority() {
         try {
             int i = Integer.parseInt(MagicLibProperties.DEV_QOL_THREAD_TWEAK_PRIORITY_BOOTSTRAP.getStringValue());
-            return Mth.clamp(i, 1, 10);
+            return ThreadTweaker.clamp(i, 1, 10);
         } catch (NumberFormatException e) {
             return Default.bootstrapPriority;
         }
@@ -171,7 +174,7 @@ public class ThreadTweaker {
     public static int getGamePriority() {
         try {
             int i = Integer.parseInt(MagicLibProperties.DEV_QOL_THREAD_TWEAK_PRIORITY_GAME.getStringValue());
-            return Mth.clamp(i, 1, 10);
+            return ThreadTweaker.clamp(i, 1, 10);
         } catch (NumberFormatException e) {
             return Default.gamePriority;
         }
@@ -181,7 +184,7 @@ public class ThreadTweaker {
         try {
             int i = Integer.parseInt(MagicLibProperties.DEV_QOL_THREAD_TWEAK_PRIORITY_INTEGRATED_SERVER
                     .getStringValue());
-            return Mth.clamp(i, 1, 10);
+            return ThreadTweaker.clamp(i, 1, 10);
         } catch (NumberFormatException e) {
             return Default.integratedServerPriority;
         }
@@ -190,7 +193,7 @@ public class ThreadTweaker {
     public static int getIOPriority() {
         try {
             int i = Integer.parseInt(MagicLibProperties.DEV_QOL_THREAD_TWEAK_PRIORITY_IO.getStringValue());
-            return Mth.clamp(i, 1, 10);
+            return ThreadTweaker.clamp(i, 1, 10);
         } catch (NumberFormatException e) {
             return Default.ioPriority;
         }
@@ -199,9 +202,17 @@ public class ThreadTweaker {
     public static int getMainPriority() {
         try {
             int i = Integer.parseInt(MagicLibProperties.DEV_QOL_THREAD_TWEAK_PRIORITY_MAIN.getStringValue());
-            return Mth.clamp(i, 1, 10);
+            return ThreadTweaker.clamp(i, 1, 10);
         } catch (NumberFormatException e) {
             return Default.mainPriority;
         }
+    }
+
+    private static int clamp(int value, int min, int max) {
+        //#if MC >= 26.4
+        //$$ return Math.clamp(value, min, max);
+        //#else
+        return Mth.clamp(value, min, max);
+        //#endif
     }
 }
