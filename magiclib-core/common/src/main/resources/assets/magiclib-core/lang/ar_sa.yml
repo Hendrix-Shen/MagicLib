@@ -1,0 +1,66 @@
+fabric:
+  gui:
+    button:
+      copyError: نسخ الخطأ
+      exit: خروج
+    error:
+      header: فشل التشغيل!
+      missingException: لا توجد تفاصيل إضافية
+    tab:
+      crash: الانهيار
+magiclib:
+  dependency:
+    checker:
+      entrypoint:
+        title: لم يُستوفَ فحص اعتماديات الإضافة %1$s (%2$s)@%3$s!
+      mixin:
+        title: لم يُستوفَ فحص اعتماديات Mixin %1$s! لا يمكن تطبيقه على %2$s
+    label:
+      and: "و:"
+      composite: "اعتمادية مركبة:"
+      conflict: "تعارض:"
+      or: "أو:"
+      require: "يتطلب:"
+    result:
+      dist:
+        conflict:
+          fail: "يعمل على بيئة تشغيل غير متوقعة: %1$s."
+          success: "لا يعمل على بيئة التشغيل غير المتوقعة: %1$s."
+        require:
+          fail: يعمل على بيئة تشغيل غير متوقعة، المتوقع %1$s، لكن الموجود %2$s.
+          success: "يعمل على بيئة التشغيل المتوقعة: %1$s."
+      mod_id:
+        conflict:
+          fail: اكتُشفت الإضافة المتعارضة %1$s (%2$s)@%3$s. تتعارض مع %4$s!
+          success:
+            not_found: الإضافة المتعارضة %1$s غير مثبتة!
+            unsatisfied: اكتُشفت الإضافة %1$s (%2$s)@%3$s. [مُعلَّمة بأنها تتعارض مع %4$s!]
+        optional:
+          fail: اكتُشفت الإضافة الاختيارية %1$s (%2$s). المطلوب %3$s، لكن الموجود %4$s!
+          success:
+            found: الإضافة الاختيارية %1$s (%2$s)@%3$s مثبتة!
+            not_found: الإضافة الاختيارية %2$s غير مثبتة!
+        require:
+          fail:
+            not_found: لم يُعثر على الإضافة %1$s. المطلوب %2$s!
+            unsatisfied: اكتُشفت الإضافة %1$s (%2$s). المطلوب %3$s، لكن الموجود %4$s!
+          success: الإضافة %1$s (%2$s) مثبتة!
+      platform:
+        conflict:
+          fail: "يعمل على منصة غير متوقعة: %1$s."
+          success: "لا يعمل على المنصة غير المتوقعة: %1$s."
+        require:
+          fail: يعمل على منصة غير متوقعة، المتوقع %1$s، لكن الموجود %2$s.
+          success: "يعمل على المنصة المتوقعة: %1$s."
+      predicate:
+        test_result: نتيجة اختبار الشرط %1$s = %2$s
+        target_obj_not_exist: هدف اختبار الشرط %1$s غير موجود، تم التخطي.
+  misc:
+    version_type:
+      beta: إصدار تجريبي عام
+      development: إصدار تطوير
+      fork: نسخة فرعية من طرف ثالث
+      pull_request: طلب دمج
+      rc: إصدار مرشح
+      stable: إصدار عام
+      unknown: غير معروف

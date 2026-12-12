@@ -1,0 +1,30 @@
+magiclib:
+  command:
+    client:
+      version: "MagicLib %1$s"
+      dump:
+        success: "تم تفريغ أوامر العميل إلى %1$s"
+        fail: "فشل تفريغ أوامر العميل إلى %1$s"
+  util:
+    minecraft:
+      color:
+        black: أسود
+        blue: أزرق
+        brown: بني
+        cyan: سماوي
+        gray: رمادي
+        green: أخضر
+        light_blue: أزرق فاتح
+        light_gray: رمادي فاتح
+        lime: ليموني
+        magenta: أرجواني
+        orange: برتقالي
+        pink: وردي
+        purple: بنفسجي
+        red: أحمر
+        white: أبيض
+        yellow: أصفر
+      entity_type: "نوع الكيان: %1$s (%2$s)"
+      teleport_hint:
+        hover: انقر للانتقال فوريًا إلى %1$s
+        dimension: البُعد
