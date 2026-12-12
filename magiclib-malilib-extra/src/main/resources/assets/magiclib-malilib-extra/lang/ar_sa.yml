@@ -1,0 +1,147 @@
+magiclib:
+  config:
+    category:
+      all:
+        name: الكل
+      generic:
+        name: عام
+      debug:
+        name: تصحيح الأخطاء
+      test:
+        name: اختبار
+    gui:
+      bottom_line:
+        stat:
+          .: "المتاح: %1$s، المعدَّل: %2$s"
+          hover: |
+            §f§nإحصاءات الإعدادات§r
+            §7المتاح: §a%1$s§r
+            §7غير المتاح: §c%2$s§r
+            §7الإجمالي: §f%3$s§r
+            §f§m                    §r
+            §6المعدَّل: %4$s§r
+            §9للتصحيح فقط: %5$s§r
+            §dللتطوير فقط: %6$s§r
+            §f§m                    §r
+            §eوضع التصحيح: %7$s§r
+            §eإخفاء غير المتاح: %8$s§r
+      button:
+        hover_text:
+          add: إضافة
+          remove: إزالة
+          move_up: نقل للأعلى
+          move_down: نقل للأسفل
+      dependencies_footer: "الاعتماديات:"
+      element:
+        config_button_option_list_hovering:
+          title: "القيم المتاحة:"
+        enable_state:
+          enabled: مفعّل
+          disabled: معطّل
+      title:
+        .: "MagicLib - الإصدار: %1$s (%2$s)"
+        vec3i_edit: تعديل vec3i لـ '%1$s'
+        vec3i_list_edit: تعديل قائمة vec3i لـ '%1$s'
+        vec3i_tuple_edit: تعديل صف vec3i لـ '%1$s'
+        vec3i_tuple_list_edit: تعديل قائمة صفوف vec3i لـ '%1$s'
+      trigger_button:
+        text: تشغيل
+        hover: |
+          انقر لتشغيل %1$s مرة واحدة
+          §7§oسيحاكي هذا ضغط مفتاح الاختصار ثم إفلاته بالترتيب.§r
+      sorting_strategy:
+        label_text: طريقة الترتيب
+        alphabet: أبجدي
+        most_recently_used: الأحدث استخدامًا
+        most_commonly_used: الأكثر استخدامًا
+      statistic:
+        title: "بيانات الإحصاءات:"
+        entry:
+          lastUsedTime: آخر وقت استخدام
+          useAmount: عدد مرات الاستخدام
+    message:
+      option_list_hotkeyed:
+        cycled_message: تم تبديل الخيار %1$s إلى %2$s
+    option:
+      # ================================ Generic ================================
+      openConfigGui:
+        name: فتح واجهة الإعدادات
+        comment: ""
+      # ================================ Debug ================================
+      debug:
+        name: وضع التصحيح
+        comment: |
+          وضع التصحيح في MagicLib
+          عند تفعيله، تُعرض إعدادات معاملات التصحيح والإعدادات التي لم تُستوفَ اعتمادياتها
+          وتُفعَّل الوظائف المتعلقة بالتصحيح.
+      hideUnavailableConfigs:
+        name: إخفاء الإعدادات غير المتاحة
+        comment: إخفاء الإعدادات غير المتاحة بسبب عدم استيفاء علاقات الاعتماد في واجهة الإعدادات.
+      resetAllConfigStatistic:
+        name: إعادة تعيين جميع إحصاءات الإعدادات
+        comment: إعادة تعيين إحصاءات جميع الإعدادات
+      resetMagicLibConfigStatistic:
+        name: إعادة تعيين إحصاءات إعدادات MagicLib
+        comment: إعادة تعيين إحصاءات إعدادات MagicLib
+      # ================================ Test ================================
+      testConfigBoolean:
+        name: اختبار إعداد منطقي
+        comment: |
+          اختبار معالج الوسوم:
+          - ترجمة: @tr#magiclib.config.category.debug.name@
+          - مرجع: @config#debug@
+          اختبار معالج العلامات:
+          - أمر: `@tr#magiclib.config.category.debug.name@`
+      testConfigBooleanHotkeyed:
+        name: اختبار إعداد منطقي مع مفتاح اختصار
+        comment: ""
+      testConfigColor:
+        name: اختبار إعداد اللون
+        comment: ""
+      testConfigDouble:
+        name: اختبار إعداد عدد عشري
+        comment: ""
+      testConfigHotkey:
+        name: اختبار إعداد مفتاح الاختصار
+        comment: ""
+      testConfigHotkeyWithSwitch:
+        name: اختبار مفتاح اختصار مع مفتاح تبديل
+        comment: ""
+      testConfigInteger:
+        name: اختبار إعداد عدد صحيح
+        comment: ""
+      testConfigOptionList:
+        name: اختبار إعداد قائمة الخيارات
+        comment: ""
+      testConfigOptionListHotkeyed:
+        name: اختبار إعداد قائمة الخيارات مع مفتاح اختصار
+        comment: ""
+      testConfigString:
+        name: اختبار إعداد نص
+        comment: ""
+      testConfigStringList:
+        name: اختبار إعداد قائمة نصوص
+        comment: ""
+      testConfigVec3i:
+        name: اختبار إعداد Vec3i
+        comment: ""
+      testConfigVec3iList:
+        name: اختبار إعداد قائمة Vec3i
+        comment: ""
+      testConfigVec3iTuple:
+        name: اختبار إعداد صف Vec3i
+        comment: ""
+      testConfigVec3iTupleList:
+        name: اختبار إعداد قائمة صفوف Vec3i
+        comment: ""
+      testDependencies:
+        name: اختبار إعداد مع اعتماديات
+        comment: ""
+      testDependenciesComposite:
+        name: اختبار إعداد مع اعتماديات مركبة
+        comment: ""
+      enumTest:
+        value:
+          TEST_A: اختبار التعداد A
+          TEST_B: اختبار التعداد B
+          TEST_C: اختبار التعداد C
