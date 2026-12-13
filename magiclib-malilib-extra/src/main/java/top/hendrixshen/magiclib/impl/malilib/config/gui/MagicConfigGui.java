@@ -27,6 +27,7 @@ import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
+import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import fi.dy.masa.malilib.gui.widgets.WidgetBase;
 import fi.dy.masa.malilib.gui.widgets.WidgetHoverInfo;
 import fi.dy.masa.malilib.gui.widgets.WidgetSearchBar;
@@ -217,8 +218,9 @@ public class MagicConfigGui extends GuiConfigsBase {
             button.setHoverStrings(translatedHoverText);
         }
 
-        this.addButton(button, (b, mb) -> this.setDisplayParameter(this.configManager.getGuiSetting().category, category,
-                () -> this.configManager.getGuiSetting().setCategory(category), false));
+        IButtonActionListener listener = (b, mb) -> this.setDisplayParameter(this.configManager.getGuiSetting().category, category,
+                () -> this.configManager.getGuiSetting().setCategory(category), false);
+        this.addButton(button, listener);
         return button.getWidth() + 2;
     }
 
@@ -335,8 +337,10 @@ public class MagicConfigGui extends GuiConfigsBase {
                 //#if MC >= 12106
                 //$$ poseStackOrGuiGraphics,
                 //#endif
+                //#if MC < 26.4
                 mouseX,
                 mouseY,
+                //#endif
                 widget.isMouseOver(mouseX, mouseY)
                 //#if 12106 > MC &&  MC > 11502
                 , poseStackOrGuiGraphics

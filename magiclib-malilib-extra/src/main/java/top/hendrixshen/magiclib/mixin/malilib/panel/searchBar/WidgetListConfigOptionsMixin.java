@@ -49,7 +49,11 @@ public abstract class WidgetListConfigOptionsMixin extends WidgetListConfigOptio
     }
 
     @ModifyArg(
+            //#if MC >= 26.4
+            //$$ method = "<init>(IIIIIZLfi/dy/masa/malilib/gui/GuiConfigsBase;)V",
+            //#else
             method = "<init>",
+            //#endif
             at = @At(
                     value = "INVOKE",
                     target = "Lfi/dy/masa/malilib/gui/widgets/WidgetSearchBar;<init>(IIIIILfi/dy/masa/malilib/gui/interfaces/IGuiIcon;Lfi/dy/masa/malilib/gui/LeftRight;)V"
@@ -66,7 +70,14 @@ public abstract class WidgetListConfigOptionsMixin extends WidgetListConfigOptio
         return width;
     }
 
-    @Inject(method = "<init>", at = @At("TAIL"))
+    @Inject(
+            //#if MC >= 26.4
+            //$$ method = "<init>(IIIIIZLfi/dy/masa/malilib/gui/GuiConfigsBase;)V",
+            //#else
+            method = "<init>",
+            //#endif
+            at = @At("TAIL")
+    )
     private void magiclibRecordSearchBar(CallbackInfo ci) {
         if (this.parent instanceof MagicConfigGui) {
             ((MagicConfigGui) this.parent).setSearchBar(this.widgetSearchBar);

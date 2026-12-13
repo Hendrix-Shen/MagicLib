@@ -158,17 +158,24 @@ public abstract class WidgetListBaseMixin<TYPE, WIDGET extends WidgetListEntryBa
             //#elseif MC > 11502
             PoseStack poseStackOrGuiGraphics,
             //#endif
+            //#if MC < 26.4
             int mouseX,
             int mouseY,
             float partialTicks,
+            //#endif
             CallbackInfo ci
     ) {
         this.magiclib$drawMagicConfigGuiDropDownListAgain(
                 //#if MC > 11502
                 poseStackOrGuiGraphics,
                 //#endif
+                //#if MC >= 26.4
+                //$$ poseStackOrGuiGraphics.mouseX(),
+                //$$ poseStackOrGuiGraphics.mouseY()
+                //#else
                 mouseX,
                 mouseY
+                //#endif
         );
     }
 }

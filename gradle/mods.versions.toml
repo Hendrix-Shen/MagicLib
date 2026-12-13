@@ -180,6 +180,7 @@ malilib-mc12111 = "0.27.20"
 malilib-mc260102 = "0.28.12"
 malilib-mc260200 = "0.29.6"
 malilib-mc260300 = "0.30.1"
+malilib-mc260400 = "0.31.0"
 
 mafglib-mc11701 = "0.1.6-mc1.17.1"
 mafglib-mc11802 = "0.1.14-mc1.18.2"
@@ -385,6 +386,7 @@ malilib-mc12111 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc
 malilib-mc260102 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260102" }
 malilib-mc260200 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260200" }
 malilib-mc260300 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260300" }
+malilib-mc260400 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260400" }
 
 mafglib-mc11701 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc11701" }
 mafglib-mc11802 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc11802" }

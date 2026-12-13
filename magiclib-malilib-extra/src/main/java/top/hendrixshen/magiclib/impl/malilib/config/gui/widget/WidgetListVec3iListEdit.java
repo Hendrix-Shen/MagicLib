@@ -25,6 +25,11 @@ public class WidgetListVec3iListEdit extends WidgetListConfigOptionsBase<Vec3i, 
     }
 
     @Override
+    //#if MC >= 26.4
+    //$$ protected WidgetVec3iListEditEntry createHeaderWidget(int x, int y, int listIndexStart, int usableHeight, int usedHeight) {
+    //$$     return this.listContents.isEmpty() ? this.createListEntryWidget(x, y, -1, false, Vec3i.ZERO) : null;
+    //$$ }
+    //#else
     protected void reCreateListEntryWidgets() {
         if (this.listContents.isEmpty()) {
             this.listWidgets.clear();
@@ -37,6 +42,7 @@ public class WidgetListVec3iListEdit extends WidgetListConfigOptionsBase<Vec3i, 
             super.reCreateListEntryWidgets();
         }
     }
+    //#endif
 
     @Override
     protected WidgetVec3iListEditEntry createListEntryWidget(int x, int y, int listIndex, boolean isOdd, Vec3i entry) {

@@ -24,6 +24,11 @@ public class WidgetListVec3iTupleListEdit extends WidgetListConfigOptionsBase<Co
     }
 
     @Override
+    //#if MC >= 26.4
+    //$$ protected WidgetVec3iTupleListEditEntry createHeaderWidget(int x, int y, int listIndexStart, int usableHeight, int usedHeight) {
+    //$$     return this.listContents.isEmpty() ? this.createListEntryWidget(x, y, -1, false, ConfigVec3iTupleList.Entry.ZERO) : null;
+    //$$ }
+    //#else
     protected void reCreateListEntryWidgets() {
         if (this.listContents.isEmpty()) {
             this.listWidgets.clear();
@@ -36,6 +41,7 @@ public class WidgetListVec3iTupleListEdit extends WidgetListConfigOptionsBase<Co
             super.reCreateListEntryWidgets();
         }
     }
+    //#endif
 
     @Override
     protected WidgetVec3iTupleListEditEntry createListEntryWidget(int x, int y, int listIndex, boolean isOdd, ConfigVec3iTupleList.Entry entry) {

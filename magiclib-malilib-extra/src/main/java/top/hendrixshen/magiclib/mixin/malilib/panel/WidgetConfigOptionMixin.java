@@ -31,6 +31,7 @@ import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.ConfigButtonBoolean;
 import fi.dy.masa.malilib.gui.button.ConfigButtonKeybind;
 import fi.dy.masa.malilib.gui.button.ConfigButtonOptionList;
+import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import fi.dy.masa.malilib.gui.interfaces.IKeybindConfigGui;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOptionBase;
@@ -290,7 +291,7 @@ public abstract class WidgetConfigOptionMixin extends WidgetConfigOptionBase<Gui
                 x, y, triggerBtnWidth, 20,
                 I18n.tr("magiclib.config.gui.trigger_button.text"),
                 I18n.tr("magiclib.config.gui.trigger_button.hover", config.getName()));
-        this.addButton(triggerButton, ((buttonBase, i) -> {
+        IButtonActionListener triggerListener = (buttonBase, i) -> {
             IHotkeyCallback callback = ((KeybindMultiAccessor) keybind).magiclib$getCallback();
 
             if (callback == null) {
@@ -306,7 +307,8 @@ public abstract class WidgetConfigOptionMixin extends WidgetConfigOptionBase<Gui
             if (activateOn == KeyAction.BOTH || activateOn == KeyAction.RELEASE) {
                 callback.onKeyAction(KeyAction.RELEASE, keybind);
             }
-        }));
+        };
+        this.addButton(triggerButton, triggerListener);
         x += triggerBtnWidth + 2;
         configWidth -= triggerBtnWidth + 24;
         ConfigButtonKeybind keybindButton = new ConfigButtonKeybind(x, y, configWidth, 20, keybind, this.host);
