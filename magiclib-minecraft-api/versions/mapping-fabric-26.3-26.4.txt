@@ -1,0 +1,8 @@
+net.minecraft.commands.SharedSuggestionProvider net.minecraft.commands.suggestions.SuggestionContext
+net.minecraft.commands.SharedSuggestionProvider$TextCoordinates net.minecraft.commands.suggestions.SuggestionContext$TextCoordinates
+net.minecraft.commands.SharedSuggestionProvider suggest2DCoordinates() suggestXZCoordinates()
+net.minecraft.commands.SharedSuggestionProvider getRelevantCoordinates() relevantCoordinates()
+net.minecraft.commands.SharedSuggestionProvider getAbsoluteCoordinates() absoluteCoordinates()
+net.minecraft.commands.SharedSuggestionProvider getOnlinePlayerNames() onlinePlayerNames()
+net.minecraft.commands.SharedSuggestionProvider getSelectedEntities() selectedEntities()
+net.minecraft.commands.SharedSuggestionProvider getAllTeams() allTeams()

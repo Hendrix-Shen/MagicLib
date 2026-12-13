@@ -1,7 +1,9 @@
 package top.hendrixshen.magiclib.api.compat.minecraft;
 
 // CHECKSTYLE.OFF: ImportOrder
-//#if MC > 11502
+//#if MC >= 26.4
+//$$ import net.minecraft.util.Util;
+//#elseif MC > 11502
 import net.minecraft.Util;
 //#endif
 // CHECKSTYLE.ON: ImportOrder

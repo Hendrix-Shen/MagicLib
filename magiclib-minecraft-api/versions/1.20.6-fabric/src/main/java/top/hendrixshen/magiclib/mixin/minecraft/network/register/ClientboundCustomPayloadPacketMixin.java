@@ -23,6 +23,12 @@ package top.hendrixshen.magiclib.mixin.minecraft.network.register;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
+// CHECKSTYLE.OFF: ImportOrder
+//#if MC >= 26.4
+//$$ import net.minecraft.network.FriendlyByteBuf;
+//#endif
+// CHECKSTYLE.ON: ImportOrder
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -65,7 +71,12 @@ public abstract class ClientboundCustomPayloadPacketMixin {
         MagicPacketRegistry.CLIENTBOUND_GAME.getRegistry().forEach((type, entry) ->
                 newTypes.add(new CustomPacketPayload.TypeAndCodec<>(
                         new CustomPacketPayload.Type<MagicCustomPayload<?>>(type.getIdentifier()),
+                        //#if MC >= 26.4
+                        //$$ CustomPacketPayload.<FriendlyByteBuf, MagicCustomPayload<?>>codec(
+                        //$$         MagicCustomPayload::write, buf -> new MagicCustomPayload(type, entry.getCodec(), buf)))
+                        //#else
                         CustomPacketPayload.codec(MagicCustomPayload::write, buf -> new MagicCustomPayload(type, entry.getCodec(), buf)))
+                        //#endif
                 )
         );
         return Collections.unmodifiableList(newTypes);

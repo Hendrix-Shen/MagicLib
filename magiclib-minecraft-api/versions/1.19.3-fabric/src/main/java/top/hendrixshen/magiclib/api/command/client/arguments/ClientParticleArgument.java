@@ -33,7 +33,8 @@ import java.util.concurrent.CompletableFuture;
  *
  * <li>mc1.14 ~ mc1.19.2  : subproject 1.16.5 (main project)</li>
  * <li>mc1.19.3 ~ mc1.20.4: subproject 1.19.3        &lt;--------</li>
- * <li>mc1.20.5+          : subproject 1.20.6</li>
+ * <li>mc1.20.5 ~ mc26.3  : subproject 1.20.6</li>
+ * <li>mc26.4+            : subproject 26.4</li>
  */
 public class ClientParticleArgument implements ArgumentType<ParticleOptions> {
     private static final Collection<String> EXAMPLES = Arrays.asList("foo", "foo:bar", "particle with options");

@@ -39,7 +39,8 @@ import java.util.concurrent.CompletableFuture;
  * Preprocessor version guide.
  *
  * <li>mc1.14 ~ mc1.20.4: subproject 1.16.5 (main project)        &lt;--------</li>
- * <li>mc1.20.5+        : subproject 1.20.6</li>
+ * <li>mc1.20.5 ~ mc26.3: subproject 1.20.6</li>
+ * <li>mc26.4+          : subproject 26.4</li>
  */
 public class ClientComponentArgument implements ArgumentType<Component> {
     private static final Collection<String> EXAMPLES = Arrays.asList("\"hello world\"", "\"\"", "\"{\"text\":\"hello world\"}", "[\"\"]");

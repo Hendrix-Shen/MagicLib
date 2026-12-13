@@ -36,7 +36,10 @@ public class ScreenCompatImpl extends AbstractCompat<Screen> implements ScreenCo
 
     @Override
     public Widget addRenderableOnly(Widget widget) {
-        //#if MC > 11605
+        //#if MC >= 26.4
+        //$$ ((ScreenAccessor) this.get()).magiclib$getRenderables().add(widget);
+        //$$ return widget;
+        //#elseif MC > 11605
         //$$ return ((ScreenAccessor) this.get()).magiclib$invokeAddRenderableOnly(widget);
         //#else
         ((ScreenAccessor) this.get()).magiclib$getButtons().add((AbstractWidget) widget);
