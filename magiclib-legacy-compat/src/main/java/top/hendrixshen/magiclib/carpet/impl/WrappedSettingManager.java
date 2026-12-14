@@ -46,8 +46,8 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-//#if MC >= 12111
-//$$ import net.minecraft.commands.Commands;
+//#if MC >= 26.4
+//$$ import carpet.utils.CommandHelper;
 //#endif
 
 //#if MC > 11903
@@ -157,6 +157,9 @@ public class WrappedSettingManager extends SettingsManager {
 
     // Compat for legacy Minecraft version.
     public static boolean canUseCommand(CommandSourceStack source, Object commandLevel) {
+        //#if MC >= 26.4
+        //$$ return CommandHelper.canUseCommand(source, commandLevel);
+        //#else
         if (commandLevel instanceof Boolean) {
             return (Boolean) commandLevel;
         } else {
@@ -197,6 +200,7 @@ public class WrappedSettingManager extends SettingsManager {
                     return false;
             }
         }
+        //#endif
     }
 
     @Override

@@ -6,6 +6,9 @@ import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.ConfigButtonKeybind;
 import fi.dy.masa.malilib.gui.interfaces.IKeybindConfigGui;
+//#if MC >= 26.4
+//$$ import fi.dy.masa.malilib.util.input.ScanCodes;
+//#endif
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import org.jetbrains.annotations.ApiStatus;
@@ -24,10 +27,26 @@ public class HotkeyedBooleanResetListener extends ConfigOptionChangeListenerKeyb
         this.booleanButton = booleanButton;
     }
 
+    //#if MC >= 26.4
+    //$$ @Override
+    //$$ public boolean handleAction(ButtonBase button, int mouseButton) {
+    //$$     if (mouseButton != ScanCodes.OFFSET_MOUSE_LEFT) {
+    //$$         return false;
+    //$$     }
+    //$$
+    //$$     this.config.resetToDefault();
+    //$$     return super.handleAction(button, mouseButton);
+    //$$ }
+    //#else
     @Override
+    //#endif
     public void actionPerformedWithButton(ButtonBase button, int mouseButton) {
+        //#if MC >= 26.4
+        //$$ this.handleAction(button, mouseButton);
+        //#else
         this.config.resetToDefault();
         super.actionPerformedWithButton(button, mouseButton);
+        //#endif
     }
 
     @Override

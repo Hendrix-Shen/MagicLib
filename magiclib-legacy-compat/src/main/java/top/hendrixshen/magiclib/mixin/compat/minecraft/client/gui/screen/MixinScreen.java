@@ -7,6 +7,9 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+//#if MC >= 26.4
+//$$ import top.hendrixshen.magiclib.api.compat.minecraft.client.gui.screen.ScreenCompat;
+//#endif
 import top.hendrixshen.magiclib.compat.minecraft.api.client.gui.screens.ScreenCompatApi;
 
 //#if MC < 11700
@@ -23,9 +26,11 @@ public abstract class MixinScreen implements ScreenCompatApi {
     //$$ @SuppressWarnings("target")
     //$$ @Shadow
     //$$ protected abstract GuiEventListener addRenderableWidget(GuiEventListener guiEventListener);
+    //#if MC < 26.4
     //$$
     //$$ @Shadow
     //$$ protected abstract Widget addRenderableOnly(Widget widget);
+    //#endif
     //#else
     @Shadow
     @Final
@@ -48,7 +53,9 @@ public abstract class MixinScreen implements ScreenCompatApi {
 
     @Override
     public Widget addRenderableOnlyCompat(Widget widget) {
-        //#if MC > 11605
+        //#if MC >= 26.4
+        //$$ return ScreenCompat.of((Screen) (Object) this).addRenderableOnly(widget);
+        //#elseif MC > 11605
         //$$ return this.addRenderableOnly(widget);
         //#else
         this.buttons.add((AbstractWidget) widget);

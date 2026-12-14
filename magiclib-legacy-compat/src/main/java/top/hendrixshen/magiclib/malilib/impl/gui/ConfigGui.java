@@ -5,6 +5,7 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
+import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import org.jetbrains.annotations.ApiStatus;
@@ -92,10 +93,11 @@ public class ConfigGui extends GuiConfigsBase {
         ButtonGeneric button = new ButtonGeneric(x, y, -1, 20, I18n.tr(String.format("%s.gui.button.tab.%s", this.identifier, category)));
         button.setEnabled(!Objects.equals(category, tab) && this.configManager.getOptionsByCategory(category).stream().anyMatch(ConfigOption::isEnabled));
 
-        this.addButton(button, (b, mouseButton) -> {
+        IButtonActionListener listener = (b, mouseButton) -> {
             tab = category;
             this.reDraw();
-        });
+        };
+        this.addButton(button, listener);
 
         return button.getWidth() + 2;
     }
