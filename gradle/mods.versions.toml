@@ -23,8 +23,8 @@ carpet-mc260200 = "26.2+v260616"
 carpet-mc260300 = "26.3+v261008"
 carpet-mc260400 = "26.4+v261209"
 
-cloth-config-fabric-mc260400 = "26.4.162+fabric"
-cloth-config-neoforge-mc260400 = "26.4.162+neoforge"
+cloth-config-fabric-mc260400 = "26.4.170+fabric"
+cloth-config-neoforge-mc260400 = "26.4.170+neoforge"
 
 fabric-mc11404 = "0.28.5+1.14"
 fabric-mc11502 = "0.28.5+1.15"
