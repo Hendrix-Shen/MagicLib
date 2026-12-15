@@ -2,7 +2,6 @@ package top.hendrixshen.magiclib.mixin.minecraft.command.client;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.network.protocol.game.ClientboundCommandsPacket;
 
 // CHECKSTYLE.OFF: ImportOrder
 //#if MC >= 1.21.6
@@ -10,6 +9,7 @@ import net.minecraft.network.protocol.game.ClientboundCommandsPacket;
 //#else
 import net.minecraft.commands.SharedSuggestionProvider;
 //#endif
+import net.minecraft.network.protocol.game.ClientboundCommandsPacket;
 // CHECKSTYLE.ON: ImportOrder
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,10 +21,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import top.hendrixshen.magiclib.impl.command.client.ClientCommandInternals;
 
 /**
- * Merges the registered client commands into the vanilla command tree, so that
- * the vanilla suggestion system can complete them. Also intercepts the packet
- * listener's chat sending methods on MC 1.19.3+, where chat messages no longer
- * pass through {@code LocalPlayer}.
+ * Intercepts outgoing chat and commands.
+ *
+ * <p>
+ * Preprocessor version guide.
+ *
+ * <li>mc1.14 ~ mc26.3: subproject 1.16.5 (main project) &lt;--------</li>
+ * <li>mc26.4+       : subproject 26.4</li>
  */
 @Mixin(ClientPacketListener.class)
 public abstract class ClientPacketListenerMixin {

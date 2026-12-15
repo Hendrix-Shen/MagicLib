@@ -24,7 +24,11 @@
 
 package top.hendrixshen.magiclib.mixin.dev.threadtweak;
 
+//#if MC >= 26.4
+//$$ import net.minecraft.util.Util;
+//#else
 import net.minecraft.Util;
+//#endif
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

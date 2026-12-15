@@ -21,8 +21,10 @@
         "net.neoforged:neoforge",
 
         "carpet:fabric-carpet",
+        "com.github.CagayakeGirls:malilib-neoforge",
+        "com.github.gnembon:fabric-carpet",
         "net.fabricmc.fabric-api:fabric-api",
-        
+
         "com.mojang:minecraft",
 
         "maven.modrinth:*"

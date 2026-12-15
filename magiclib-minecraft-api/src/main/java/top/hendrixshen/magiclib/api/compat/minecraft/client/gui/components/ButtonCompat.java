@@ -28,7 +28,9 @@ public interface ButtonCompat extends Provider<Button> {
     }
 
     class Builder {
-        //#if MC > 11902
+        //#if MC >= 26.4
+        //$$ private final Button.Builder<?> builder;
+        //#elseif MC > 11902
         //$$ private final Button.Builder builder;
         //#else
         private final Component message;
@@ -40,7 +42,9 @@ public interface ButtonCompat extends Provider<Button> {
         private int width = 150;
 
         public Builder(@NotNull Component message, @NotNull ButtonCompat.OnPress onPress) {
-            //#if MC > 11902
+            //#if MC >= 26.4
+            //$$ this.builder = Button.builder(message, onPress::onPress);
+            //#elseif MC > 11902
             //$$ this.builder = new Button.Builder(message, onPress::onPress);
             //#else
             this.message = message;

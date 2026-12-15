@@ -22,10 +22,12 @@ package top.hendrixshen.magiclib.impl.malilib.config.gui;
 
 import fi.dy.masa.malilib.gui.widgets.WidgetDropDownList;
 import fi.dy.masa.malilib.interfaces.IStringValue;
-import fi.dy.masa.malilib.render.RenderUtils;
 import org.jetbrains.annotations.Nullable;
 
 // CHECKSTYLE.OFF: ImportOrder
+//#if MC < 26.4
+import fi.dy.masa.malilib.render.RenderUtils;
+//#endif
 //#if MC >= 12111
 //$$ import fi.dy.masa.malilib.render.GuiContext;
 //#endif
@@ -153,7 +155,16 @@ public class SelectorDropDownList<T extends IStringValue> extends WidgetDropDown
     /**
      * Hover text rendering logic reference: {@link fi.dy.masa.malilib.gui.button.ButtonBase#postRenderHovered}.
      */
-    //#if MC >= 12106
+    //#if MC >= 26.4
+    //$$ @Override
+    //$$ public void postRenderHovered(GuiContext guiContext, boolean selected) {
+    //$$     super.postRenderHovered(guiContext, selected);
+    //$$
+    //$$     if (this.hoverText != null && this.isMouseOver(guiContext.mouseX(), guiContext.mouseY()) && !this.isOpen) {
+    //$$         guiContext.drawHoverTextAtMouse(Collections.singletonList(this.hoverText.getStringValue()));
+    //$$     }
+    //$$ }
+    //#elseif MC >= 12106
     //$$ public void postRenderHovered(
     //$$         //#if MC >= 12111
     //$$         //$$ GuiContext guiGraphics,

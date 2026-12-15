@@ -63,6 +63,11 @@ import java.util.List;
 public class InWorldGuiDrawer implements AutoCloseable {
     @Getter
     private static boolean initializing = false;
+    //#if MC >= 26.4
+    //$$ @Getter
+    //$$ private static boolean rendering;
+    //#endif
+
     private static final MemoizedSupplier<InWorldGuiDrawer> INSTANCE = new MemoizedSupplier<>(() -> {
         InWorldGuiDrawer.initializing = true;
         InWorldGuiDrawer inst = new InWorldGuiDrawer();
@@ -118,12 +123,23 @@ public class InWorldGuiDrawer implements AutoCloseable {
 
     public void render() {
         RenderSystem.backupProjectionMatrix();
-        //#if MC >= 26.2
+        //#if MC >= 26.4
+        //$$ boolean wasRendering = InWorldGuiDrawer.rendering;
+        //$$ InWorldGuiDrawer.rendering = true;
+        //$$
+        //$$ try {
+        //$$     this.guiRenderer.render();
+        //$$ } finally {
+        //$$     InWorldGuiDrawer.rendering = wasRendering;
+        //$$     RenderSystem.restoreProjectionMatrix();
+        //$$ }
+        //#elseif MC >= 26.2
         //$$ this.guiRenderer.render();
+        //$$ RenderSystem.restoreProjectionMatrix();
         //#else
         this.guiRenderer.render(this.fogRenderer.getBuffer(FogRenderer.FogMode.NONE));
-        //#endif
         RenderSystem.restoreProjectionMatrix();
+        //#endif
 
         //#if MC >= 26.1
         //$$ this.guiRenderer.endFrame();

@@ -31,7 +31,9 @@ public interface ButtonCompatApi {
 
         @Contract(pure = true)
         public BuilderCompatApi(Component message, @NotNull OnPressCompat onPress) {
-            //#if MC > 11902
+            //#if MC >= 26.4
+            //$$ this.builder = Button.builder(message, onPress::onPress);
+            //#elseif MC > 11902
             //$$ this.builder = new Button.Builder(message, onPress::onPress);
             //#else
             this.message = message;

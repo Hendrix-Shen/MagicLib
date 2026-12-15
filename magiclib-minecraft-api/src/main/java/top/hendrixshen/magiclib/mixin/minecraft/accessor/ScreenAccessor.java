@@ -4,7 +4,9 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 
 // CHECKSTYLE.OFF: ImportOrder
-//#if MC > 11605
+//#if MC >= 26.4
+//$$ import net.minecraft.client.gui.components.Renderable;
+//#elseif MC > 11605
 //$$ import net.minecraft.client.gui.components.Widget;
 //#else
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -23,8 +25,13 @@ public interface ScreenAccessor {
     List<GuiEventListener> magiclib$getChildren();
 
     //#if MC > 11605
+    //#if MC >= 26.4
+    //$$ @Accessor("renderables")
+    //$$ List<Renderable> magiclib$getRenderables();
+    //#else
     //$$ @Invoker("addRenderableOnly")
     //$$ Widget magiclib$invokeAddRenderableOnly(Widget guiEventListener);
+    //#endif
     //$$
     //#if FORGE == 0
     //$$ @Invoker("addRenderableWidget")

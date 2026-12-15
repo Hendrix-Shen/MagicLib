@@ -34,6 +34,9 @@ import org.joml.Matrix4fStack;
 //#endif
 import com.mojang.blaze3d.systems.RenderSystem;
 
+//#if MC >= 26.4
+//$$ import net.minecraft.client.renderer.RenderPassLayouts;
+//#endif
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 // CHECKSTYLE.ON: ImportOrder
@@ -42,7 +45,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // CHECKSTYLE.OFF: ImportOrder
-//#if MC >= 26.3
+//#if 26.4 > MC && MC >= 26.3
 //$$ import java.util.Optional;
 //$$ import java.util.OptionalDouble;
 //#endif
@@ -286,10 +289,16 @@ public final class TextRenderBatch implements AutoCloseable {
         //$$
         //$$ try (RenderPass renderPass = commandEncoder.createRenderPass(
         //$$         () -> "MagicLib TextRenderer",
+        //#if MC >= 26.4
+        //$$         RenderPassLayouts.COLOR_DEPTH,
+        //$$         renderTarget.getColorTextureView(),
+        //$$         renderTarget.getDepthTextureView())) {
+        //#else
         //$$         renderTarget.getColorTextureView(),
         //$$         Optional.empty(),
         //$$         renderTarget.hasDepth() ? renderTarget.getDepthTextureView() : null,
         //$$         OptionalDouble.empty())) {
+        //#endif
         //$$     for (DrawEntry entry : this.draws) {
         //$$         StagedVertexBuffer.ExecuteInfo executeInfo = this.stagedBuffer.getExecuteInfo(entry.draw());
         //$$

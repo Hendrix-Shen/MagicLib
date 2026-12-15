@@ -28,6 +28,10 @@ import fi.dy.masa.malilib.gui.interfaces.IKeybindConfigGui;
 import fi.dy.masa.malilib.hotkeys.IHotkey;
 import org.jetbrains.annotations.NotNull;
 
+//#if MC >= 26.4
+//$$ import com.mojang.blaze3d.platform.InputConstants;
+//#endif
+
 /**
  * Reference to <a href="https://github.com/Fallen-Breath/tweakermore/blob/10e1a937aadcefb1f2d9d9bab8badc873d4a5b3d/src/main/java/me/fallenbreath/tweakermore/gui/HotkeyedResetListener.java">TweakerMore</a>.
  */
@@ -49,11 +53,24 @@ public class HotkeyedBooleanResetListener extends ConfigOptionChangeListenerKeyb
     }
 
     @Override
+    //#if MC >= 26.4
+    //$$ public boolean handleAction(ButtonBase button, int mouseButton) {
+    //$$     if (mouseButton != InputConstants.MOUSE_BUTTON_LEFT) {
+    //$$         return false;
+    //$$     }
+    //$$
+    //$$     this.config.resetToDefault();
+    //$$     this.host.getButtonPressListener().handleAction(button, mouseButton);
+    //$$     this.updateButtons();
+    //$$     return true;
+    //$$ }
+    //#else
     public void actionPerformedWithButton(ButtonBase button, int mouseButton) {
         this.config.resetToDefault();
         this.host.getButtonPressListener().actionPerformedWithButton(button, mouseButton);
         this.updateButtons();
     }
+    //#endif
 
     @Override
     public void updateButtons() {

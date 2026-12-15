@@ -9,7 +9,10 @@
   },
   "client": [
     "accessor.ClientPacketListenerAccessor",
+    "accessor.CommandBoxAccessor",
+    "accessor.FrontendGpuDeviceAccessor",
     "accessor.GameRendererAccessor",
+    "accessor.GlDeviceAccessor",
     "accessor.GuiGraphicsAccessor",
     "accessor.LegacyPackResourcesAdapterAccessor",
     "accessor.Matrix4fAccessor",
@@ -18,6 +21,7 @@
     "accessor.ScreenAccessor",
     "accessor.StringSplitterAccessor",
     "accessor.Vector4fAccessor",
+    "command.client.ClientCommonPacketListenerImplMixin",
     "command.client.ClientPacketListenerMixin",
     "command.client.LocalPlayerMixin",
     "compat.FontMixin",
@@ -27,7 +31,7 @@
     "event.render.GameRendererMixin",
     "event.render.LevelRendererMixin",
     "network.hook.ClientPacketListenerMixin",
-    "render.compat.fabricrenderingapi.SpecialGuiElementRegistryImpl",
+    "render.compat.fabricrenderingapi.SpecialGuiElementRegistryImplMixin",
     "render.context.GuiRendererMixin"
   ],
   "mixins": [

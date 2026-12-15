@@ -8,7 +8,11 @@ import org.apache.logging.log4j.Logger;
 //#endif
 // CHECKSTYLE.ON: ImportOrder
 
+//#if MC >= 26.4
+//$$ import net.minecraft.util.Util;
+//#else
 import net.minecraft.Util;
+//#endif
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;

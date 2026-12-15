@@ -48,8 +48,11 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 
 // CHECKSTYLE.OFF: ImportOrder
-// Due to package name changes in mc1.21.11, ImportOrder checks have been disabled.
+//#if MC >= 26.4
+//$$ import net.minecraft.util.Util;
+//#else
 import net.minecraft.Util;
+//#endif
 
 //#if MC > 12005
 //$$ import net.minecraft.core.Holder;
@@ -87,7 +90,7 @@ import top.hendrixshen.magiclib.impl.i18n.minecraft.translation.Translator;
 import top.hendrixshen.magiclib.mixin.minecraft.accessor.TranslatableComponentAccessor;
 
 // CHECKSTYLE.OFF: ImportOrder
-//#if MC > 11502
+//#if 26.4 > MC && MC > 1.15.2
 import top.hendrixshen.magiclib.mixin.minecraft.accessor.DyeColorAccessor;
 //#endif
 // CHECKSTYLE.ON: ImportOrder
@@ -173,7 +176,11 @@ public class ComponentUtil {
 
         ImmutableMap.Builder<DyeColor, Consumer<BaseComponent>> builder = new ImmutableMap.Builder<>();
         map.forEach((dyeColor, fmt) -> builder.put(dyeColor, text -> ComponentUtil.formatting(text, fmt)));
-        //#if MC > 11502
+        //#if MC >= 26.4
+        //$$ ComponentUtil.addDyeColor(builder, DyeColor.ORANGE, 0xFF681F);
+        //$$ ComponentUtil.addDyeColor(builder, DyeColor.PINK, 0xFF69B4);
+        //$$ ComponentUtil.addDyeColor(builder, DyeColor.BROWN, 0x8B4513);
+        //#elseif MC > 11502
         Arrays.stream(DyeColor.values())
                 .filter(dyeColor -> !map.containsKey(dyeColor))
                 .forEach(dyeColor -> builder.put(dyeColor, text -> {
@@ -184,6 +191,16 @@ public class ComponentUtil {
         return builder.build();
     });
 
+    //#if MC >= 26.4
+    //$$ // Minecraft no longer exposes these colors on DyeColor. Keep the original vibrant text colors.
+    //$$ private static void addDyeColor(
+    //$$         ImmutableMap.Builder<DyeColor, Consumer<MutableComponent>> builder, DyeColor dyeColor, int rgb
+    //$$ ) {
+    //$$     TextColor color = TextColor.fromRgb(rgb);
+    //$$     builder.put(dyeColor, text -> text.setStyle(text.getStyle().withColor(color)));
+    //$$ }
+    //$$
+    //#endif
     public static @NotNull BaseComponent compose(@NotNull Object... objects) {
         BaseComponent literal = ComponentUtil.empty();
 
@@ -419,7 +436,11 @@ public class ComponentUtil {
                                     //#endif
                                 }
 
+                                //#if MC >= 26.4
+                                //$$ return ComponentUtil.simple(formattedText.getString(Integer.MAX_VALUE));
+                                //#else
                                 return ComponentUtil.simple(formattedText.getString());
+                                //#endif
                             }).toArray()
                     //#else
                     //$$ dummy.magiclib$getDecomposedParts().toArray(new Object[0])

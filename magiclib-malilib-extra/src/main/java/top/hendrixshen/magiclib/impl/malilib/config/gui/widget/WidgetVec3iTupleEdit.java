@@ -59,7 +59,13 @@ public class WidgetVec3iTupleEdit extends WidgetContainer {
     }
 
     @Override
-    //#if MC >= 12106
+    //#if MC >= 26.4
+    //$$ public void render(GuiContext guiContext, boolean selected) {
+    //$$     this.firstVec3iEdit.render(guiContext, selected);
+    //$$     this.secondVec3iEdit.render(guiContext, selected);
+    //$$     super.render(guiContext, selected);
+    //$$ }
+    //#elseif MC >= 12106
     //$$ public void render(
     //$$         //#if MC >= 12111
     //$$         //$$ GuiContext guiGraphics,

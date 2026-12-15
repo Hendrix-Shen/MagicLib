@@ -49,11 +49,23 @@ import top.hendrixshen.magiclib.impl.render.context.InWorldGuiDrawer;
  */
 @Dependencies(require = @Dependency(value = "fabric-rendering-v1", versionPredicates = ">=0.127.0"))
 @Pseudo
-@Mixin(targets = "net.fabricmc.fabric.impl.client.rendering.SpecialGuiElementRegistryImpl", remap = false)
-public abstract class SpecialGuiElementRegistryImpl {
+@Mixin(
+        //#if MC >= 26.4
+        //$$ targets = "net.fabricmc.fabric.impl.client.rendering.PictureInPictureRendererRegistryImpl",
+        //#else
+        targets = "net.fabricmc.fabric.impl.client.rendering.SpecialGuiElementRegistryImpl",
+        //#endif
+        remap = false
+)
+public abstract class SpecialGuiElementRegistryImplMixin {
     @Inject(method = "onReady", at = @At("HEAD"), cancellable = true)
     private static void cancelRegistrationHandlerForInWorldGuiDrawer(CallbackInfo ci) {
-        if (InWorldGuiDrawer.isInitializing()) {
+        // On 26.4+, Fabric initializes picture-in-picture renderers when first preparing one, not in the constructor.
+        if (InWorldGuiDrawer.isInitializing()
+                //#if MC >= 26.4
+                //$$ || InWorldGuiDrawer.isRendering()
+                //#endif
+        ) {
             ci.cancel();
         }
     }

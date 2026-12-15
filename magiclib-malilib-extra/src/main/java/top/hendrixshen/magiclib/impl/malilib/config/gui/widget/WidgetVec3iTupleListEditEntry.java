@@ -5,10 +5,12 @@ import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOptionBase;
-import fi.dy.masa.malilib.render.RenderUtils;
 import lombok.AllArgsConstructor;
 
 // CHECKSTYLE.OFF: ImportOrder
+//#if MC < 26.4
+import fi.dy.masa.malilib.render.RenderUtils;
+//#endif
 //#if MC >= 12111
 //$$ import fi.dy.masa.malilib.render.GuiContext;
 //#endif
@@ -191,7 +193,18 @@ public class WidgetVec3iTupleListEditEntry extends WidgetConfigOptionBase<Config
     }
 
     @Override
-    //#if MC >= 12106
+    //#if MC >= 26.4
+    //$$ public void render(GuiContext guiContext, boolean selected) {
+    //$$     guiContext.drawRect(this.x, this.y, this.width, this.height, this.isOdd ? 0x20FFFFFF : 0x30FFFFFF);
+    //$$
+    //$$     if (this.firstVec3iEntry != null && this.secondVec3iEntry != null) {
+    //$$         this.firstVec3iEntry.render(guiContext, selected);
+    //$$         this.secondVec3iEntry.render(guiContext, selected);
+    //$$     }
+    //$$
+    //$$     super.render(guiContext, selected);
+    //$$ }
+    //#elseif MC >= 12106
     //$$ public void render(
     //$$         //#if MC >= 12111
     //$$         //$$ GuiContext guiGraphics,

@@ -150,7 +150,12 @@ public class WidgetVec3iEdit extends WidgetContainer {
     }
 
     @Override
-    //#if MC >= 12106
+    //#if MC >= 26.4
+    //$$ public void render(GuiContext guiContext, boolean selected) {
+    //$$     this.drawTextFields(guiContext.mouseX(), guiContext.mouseY(), guiContext);
+    //$$     super.render(guiContext, selected);
+    //$$ }
+    //#elseif MC >= 12106
     //$$ public void render(
     //$$         //#if MC >= 26.1
     //$$         //$$ GuiContext guiContext,
@@ -351,6 +356,9 @@ public class WidgetVec3iEdit extends WidgetContainer {
         }
 
         Consumer<TextFieldWrapper<? extends GuiTextFieldGeneric>> drawTextField = wrapper -> wrapper.getTextField()
+                //#if MC >= 26.4
+                //$$ .renderWrapper(guiContext.getGuiGraphics());
+                //#else
                 //#if MC >= 26.1
                 //$$ .renderWrapper(
                 //#else
@@ -367,6 +375,7 @@ public class WidgetVec3iEdit extends WidgetContainer {
                         // CHECKSTYLE.ON: SeparatorWrap
                         // CHECKSTYLE.ON: NoWhitespaceBefore
                 );
+                //#endif
 
         drawTextField.accept(this.xTextField);
         drawTextField.accept(this.yTextField);

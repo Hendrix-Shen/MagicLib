@@ -4,6 +4,7 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.ConfigButtonKeybind;
+import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import fi.dy.masa.malilib.gui.interfaces.IKeybindConfigGui;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOptionBase;
@@ -87,7 +88,7 @@ public abstract class MixinWidgetConfigOptionForHotkeyed extends WidgetConfigOpt
                 StringUtil.tr("gui.button.widget.trigger.text"),
                 StringUtil.tr("gui.button.widget.trigger.hover", hotkey.getName()));
 
-        this.addButton(triggerButton, ((buttonBase, i) -> {
+        IButtonActionListener listener = (buttonBase, i) -> {
             IHotkeyCallback callback = ((KeybindMultiAccessor)keybind).magiclib$getCallback();
             KeyAction activateOn = keybind.getSettings().getActivateOn();
             if (activateOn == KeyAction.BOTH || activateOn == KeyAction.PRESS) {
@@ -96,7 +97,8 @@ public abstract class MixinWidgetConfigOptionForHotkeyed extends WidgetConfigOpt
             if (activateOn == KeyAction.BOTH || activateOn == KeyAction.RELEASE) {
                 callback.onKeyAction(KeyAction.RELEASE, keybind);
             }
-        }));
+        };
+        this.addButton(triggerButton, listener);
 
         x += triggerBtnWidth + 2;
         //#if MC > 11701

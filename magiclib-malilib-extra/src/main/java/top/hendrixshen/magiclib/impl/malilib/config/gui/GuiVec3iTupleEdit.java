@@ -133,7 +133,16 @@ public class GuiVec3iTupleEdit extends GuiBase {
         super.removed();
     }
 
-    //#if MC >= 26.1
+    //#if MC >= 26.4
+    //$$ @Override
+    //$$ public void extractRenderState(@NotNull GuiGraphicsExtractor extractor) {
+    //$$     if (this.getParent() != null) {
+    //$$         this.getParent().extractRenderState(extractor);
+    //$$     }
+    //$$
+    //$$     super.extractRenderState(extractor);
+    //$$ }
+    //#elseif MC >= 26.1
     //$$ @Override
     //$$ public void extractRenderState(@NotNull GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTicks) {
     //$$     if (this.getParent() != null) {
@@ -178,6 +187,9 @@ public class GuiVec3iTupleEdit extends GuiBase {
 
     @Override
     protected void drawScreenBackground(
+            //#if MC >= 26.4
+            //$$ GuiContext guiGraphics
+            //#else
             //#if MC >= 12111
             //$$ GuiContext guiGraphics,
             //#elseif MC > 12006
@@ -185,6 +197,7 @@ public class GuiVec3iTupleEdit extends GuiBase {
             //#endif
             int mouseX,
             int mouseY
+            //#endif
     ) {
         RenderUtils.drawOutlinedBox(
                 //#if MC >= 12106
@@ -201,6 +214,9 @@ public class GuiVec3iTupleEdit extends GuiBase {
 
     @Override
     protected void drawTitle(
+            //#if MC >= 26.4
+            //$$ GuiContext poseStackOrGuiGraphics
+            //#else
             //#if MC >= 12111
             //$$ GuiContext poseStackOrGuiGraphics,
             //#elseif MC > 11904
@@ -211,6 +227,7 @@ public class GuiVec3iTupleEdit extends GuiBase {
             int mouseX,
             int mouseY,
             float partialTicks
+            //#endif
     ) {
         this.drawStringWithShadow(
                 //#if MC > 11502

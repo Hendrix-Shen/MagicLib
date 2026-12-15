@@ -25,23 +25,15 @@ import lombok.NoArgsConstructor;
 
 // CHECKSTYLE.OFF: ImportOrder
 //#if MC >= 26.3
+//$$ import com.mojang.renderpearl.api.pipeline.BlendFactor;
+//$$ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 //$$ import com.mojang.renderpearl.backend.opengl.GlConst;
 //$$ import com.mojang.renderpearl.backend.opengl.GlStateManager;
 //#else
 import com.mojang.blaze3d.opengl.GlConst;
 import com.mojang.blaze3d.opengl.GlStateManager;
-//#endif
-
-//#if MC >= 26.3
-//$$ import com.mojang.renderpearl.api.pipeline.BlendFactor;
-//#else
-import com.mojang.blaze3d.platform.BlendFactor;
-//#endif
-
-//#if MC >= 26.3
-//$$ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-//#else
 import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.blaze3d.platform.BlendFactor;
 //#endif
 // CHECKSTYLE.ON: ImportOrder
 
@@ -59,7 +51,8 @@ import top.hendrixshen.magiclib.api.render.RenderBackend;
  * <li>mc1.14           : subproject 1.14.4</li>
  * <li>mc1.15 ~ mc1.21.4: subproject 1.16.5 (main project)</li>
  * <li>mc1.21.5 ~ mc26.1: subproject 1.21.5</li>
- * <li>mc26.2+          : subproject 26.2        &lt;--------</li>
+ * <li>mc26.2 ~ mc26.3  : subproject 26.2        &lt;--------</li>
+ * <li>mc26.4+          : subproject 26.4</li>
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class RenderGlobal {

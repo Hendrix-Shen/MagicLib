@@ -54,7 +54,9 @@ def deps = [
         ["autoApi"        , "modmenu"                                     , fabricLike                                  , true , { transitive = false }],
         ["autoRuntimeOnly", "in-game-account-switcher-${modPlatform.id()}", true                                        , true , { transitive = false }],
         ["autoRuntimeOnly", "imblocker"                                   , fabricLike && mcVersion < 11700             , true, { transitive = false }],
-        ["autoRuntimeOnly", "imblocker-original-${modPlatform.id()}"      , forgeLike || fabricLike && mcVersion > 11605, true , { transitive = false }]
+        ["autoRuntimeOnly", "imblocker-original-${modPlatform.id()}"      , forgeLike || fabricLike && mcVersion > 11605, true , { transitive = false }],
+        // IMBlocker's optional Cloth Config integration is force-loaded by the Mixin audit.
+        ["autoRuntimeOnly", "cloth-config-${modPlatform.id()}"            , mcVersion >= 260400                           , true , { transitive = false }]
 ]
 
 dependencies {
