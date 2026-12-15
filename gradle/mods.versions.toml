@@ -197,6 +197,7 @@ mafglib-mc12110 = "0.4.11+mc1.21.10"
 mafglib-mc12111 = "SiCB8wL1" # 0.4.8+mc1.21.11
 mafglib-mc260102 = "xv8SjX8k" # 0.5.7+mc26.1.2
 mafglib-mc260200 = "e5Lii6lp" # 0.5.6+mc26.2
+mafglib-mc260300 = "jQwPPzlE" # 0.6.3+mc26.3
 
 # libraries will be removed after the migration to build-logic.
 [libraries]
@@ -251,7 +252,7 @@ fabric-mc260200 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref =
 fabric-mc260300 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc260300" }
 fabric-mc260400 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc260400" }
 
-foxifiedclasstweaker = "maven.modrinth:foxifiedclasstweaker:0.1.0-alpha.4"
+foxifiedclasstweaker = "maven.modrinth:foxifiedclasstweaker:0.1.2"
 
 imblocker-mc11404 = "maven.modrinth:imblocker:1.0.20"
 imblocker-mc11502 = "maven.modrinth:imblocker:1.0.24"
@@ -404,3 +405,4 @@ mafglib-mc12110 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc
 mafglib-mc12111 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc12111" }
 mafglib-mc260102 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc260102" }
 mafglib-mc260200 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc260200" }
+mafglib-mc260300 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc260300" }
