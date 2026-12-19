@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
  * Preprocessor version guide.
  *
  * <li>mc1.14 ~ mc26.3: subproject 1.16.5 (main project) &lt;--------</li>
- * <li>mc26.4+        : subproject 26.4 [dummy]</li>
+ * <li>mc26.4+        : subproject 26.4.1 [dummy]</li>
  */
 @Mixin(DyeColor.class)
 public interface DyeColorAccessor {

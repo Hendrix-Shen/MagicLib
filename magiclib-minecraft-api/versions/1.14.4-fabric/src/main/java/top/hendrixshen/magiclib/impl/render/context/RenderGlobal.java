@@ -35,7 +35,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
  * <li>mc1.15 ~ mc1.21.4: subproject 1.16.5 (main project)</li>
  * <li>mc1.21.5 ~ mc26.1: subproject 1.21.5</li>
  * <li>mc26.2 ~ mc26.3  : subproject 26.2</li>
- * <li>mc26.4+          : subproject 26.4</li>
+ * <li>mc26.4+          : subproject 26.4.1</li>
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class RenderGlobal {
