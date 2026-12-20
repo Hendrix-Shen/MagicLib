@@ -21,10 +21,10 @@ carpet-mc12111 = "1.21.11-1.4.194+v260107"
 carpet-mc260102 = "26.1+v260401"
 carpet-mc260200 = "26.2+v260616"
 carpet-mc260300 = "26.3+v261008"
-carpet-mc260400 = "26.4+v261209"
+carpet-mc260401 = "26.4+v261209"
 
-cloth-config-fabric-mc260400 = "26.4.173+fabric"
-cloth-config-neoforge-mc260400 = "26.4.173+neoforge"
+cloth-config-fabric-mc260401 = "26.4.173+fabric"
+cloth-config-neoforge-mc260401 = "26.4.173+neoforge"
 
 fabric-mc11404 = "0.28.5+1.14"
 fabric-mc11502 = "0.28.5+1.15"
@@ -48,7 +48,7 @@ fabric-mc12111 = "0.141.7+1.21.11"
 fabric-mc260102 = "0.155.5+26.1.2"
 fabric-mc260200 = "0.161.2+26.2"
 fabric-mc260300 = "0.169.4+26.3"
-fabric-mc260400 = "0.169.4+26.4"
+fabric-mc260401 = "0.169.4+26.4.1"
 
 imblocker-original-fabric-mc11701 = "SeLiqCcI" # IMBlocker-v5.6.3-fabric
 imblocker-original-fabric-mc11802 = "SeLiqCcI" # IMBlocker-v5.6.3-fabric
@@ -69,7 +69,7 @@ imblocker-original-fabric-mc12111 = "6.2.4"
 imblocker-original-fabric-mc260102 = "7.3.4"
 imblocker-original-fabric-mc260200 = "7.3.4"
 imblocker-original-fabric-mc260300 = "7.3.4"
-imblocker-original-fabric-mc260400 = "7.3.4"
+imblocker-original-fabric-mc260401 = "7.3.4"
 
 imblocker-original-forge-mc11701 = "5.6.3"
 imblocker-original-forge-mc11802 = "5.6.3"
@@ -88,7 +88,7 @@ imblocker-original-neoforge-mc12111 = "Rjqbzh4l" # IMBlocker-v6.2.4-neoforge
 imblocker-original-neoforge-mc260102 = "orRJx1AB" # IMBlocker-v7.3.4-neoforge
 imblocker-original-neoforge-mc260200 = "orRJx1AB" # IMBlocker-v7.3.4-neoforge
 imblocker-original-neoforge-mc260300 = "orRJx1AB" # IMBlocker-v7.3.4-neoforge
-imblocker-original-neoforge-mc260400 = "orRJx1AB" # IMBlocker-v7.3.4-neoforge
+imblocker-original-neoforge-mc260401 = "orRJx1AB" # IMBlocker-v7.3.4-neoforge
 
 in-game-account-switcher-fabric-mc11404 = "8.0.1-fabric1.14"
 in-game-account-switcher-fabric-mc11502 = "8.0.1-fabric1.15"
@@ -112,7 +112,7 @@ in-game-account-switcher-fabric-mc12111 = "9.0.8+1.21.11-fabric"
 in-game-account-switcher-fabric-mc260102 = "9.0.8+26.1.2-fabric"
 in-game-account-switcher-fabric-mc260200 = "9.0.8+26.2-fabric"
 in-game-account-switcher-fabric-mc260300 = "9.0.8+26.3-fabric"
-in-game-account-switcher-fabric-mc260400 = "0" # No 26.4 release yet
+in-game-account-switcher-fabric-mc260401 = "0" # No 26.4.1 release yet
 
 in-game-account-switcher-forge-mc11701 = "8.0.1-forge1.17"
 in-game-account-switcher-forge-mc11802 = "9.0.8+1.18.2-forge"
@@ -131,7 +131,7 @@ in-game-account-switcher-neoforge-mc12111 = "9.0.8+1.21.11-neoforge"
 in-game-account-switcher-neoforge-mc260102 = "9.0.8+26.1.2-neoforge"
 in-game-account-switcher-neoforge-mc260200 = "9.0.8+26.2-neoforge"
 in-game-account-switcher-neoforge-mc260300 = "9.0.8+26.3-neoforge"
-in-game-account-switcher-neoforge-mc260400 = "0" # No 26.4 release yet
+in-game-account-switcher-neoforge-mc260401 = "0" # No 26.4.1 release yet
 
 modmenu-mc11404 = "1.7.18"
 modmenu-mc11502 = "1.10.7"
@@ -155,7 +155,7 @@ modmenu-mc12111 = "17.1.0-beta.2"
 modmenu-mc260102 = "18.1.0-beta.2"
 modmenu-mc260200 = "20.0.5"
 modmenu-mc260300 = "21.0.3"
-modmenu-mc260400 = "22.0.0-rc.1"
+modmenu-mc260401 = "22.0.0-rc.3"
 
 badpackets-mc12006 = "neo-0.7.4"
 
@@ -181,7 +181,7 @@ malilib-mc12111 = "0.27.21"
 malilib-mc260102 = "0.28.13"
 malilib-mc260200 = "0.29.7"
 malilib-mc260300 = "0.30.3"
-malilib-mc260400 = "0.31.0"
+malilib-mc260401 = "0.31.1"
 
 mafglib-mc11701 = "0.1.6-mc1.17.1"
 mafglib-mc11802 = "0.1.14-mc1.18.2"
@@ -223,10 +223,10 @@ carpet-mc12111 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc1211
 carpet-mc260102 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260102" }
 carpet-mc260200 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260200" }
 carpet-mc260300 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260300" }
-carpet-mc260400 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260400" }
+carpet-mc260401 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260401" }
 
-cloth-config-fabric-mc260400 = { module = "maven.modrinth:cloth-config", version.ref = "cloth-config-fabric-mc260400" }
-cloth-config-neoforge-mc260400 = { module = "maven.modrinth:cloth-config", version.ref = "cloth-config-neoforge-mc260400" }
+cloth-config-fabric-mc260401 = { module = "maven.modrinth:cloth-config", version.ref = "cloth-config-fabric-mc260401" }
+cloth-config-neoforge-mc260401 = { module = "maven.modrinth:cloth-config", version.ref = "cloth-config-neoforge-mc260401" }
 
 fabric-mc11404 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc11404" }
 fabric-mc11502 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc11502" }
@@ -250,7 +250,7 @@ fabric-mc12111 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = 
 fabric-mc260102 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc260102" }
 fabric-mc260200 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc260200" }
 fabric-mc260300 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc260300" }
-fabric-mc260400 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc260400" }
+fabric-mc260401 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc260401" }
 
 foxifiedclasstweaker = "maven.modrinth:foxifiedclasstweaker:0.1.2"
 
@@ -277,7 +277,7 @@ imblocker-original-fabric-mc12111 = { module = "maven.modrinth:imblocker-origina
 imblocker-original-fabric-mc260102 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-fabric-mc260102" }
 imblocker-original-fabric-mc260200 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-fabric-mc260200" }
 imblocker-original-fabric-mc260300 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-fabric-mc260300" }
-imblocker-original-fabric-mc260400 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-fabric-mc260400" }
+imblocker-original-fabric-mc260401 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-fabric-mc260401" }
 
 imblocker-original-forge-mc11701 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-forge-mc11701" }
 imblocker-original-forge-mc11802 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-forge-mc11802" }
@@ -296,7 +296,7 @@ imblocker-original-neoforge-mc12111 = { module = "maven.modrinth:imblocker-origi
 imblocker-original-neoforge-mc260102 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-neoforge-mc260102" }
 imblocker-original-neoforge-mc260200 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-neoforge-mc260200" }
 imblocker-original-neoforge-mc260300 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-neoforge-mc260300" }
-imblocker-original-neoforge-mc260400 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-neoforge-mc260400" }
+imblocker-original-neoforge-mc260401 = { module = "maven.modrinth:imblocker-original", version.ref = "imblocker-original-neoforge-mc260401" }
 
 in-game-account-switcher-fabric-mc11404 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-fabric-mc11404" }
 in-game-account-switcher-fabric-mc11502 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-fabric-mc11502" }
@@ -320,7 +320,7 @@ in-game-account-switcher-fabric-mc12111 = { module = "maven.modrinth:in-game-acc
 in-game-account-switcher-fabric-mc260102 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-fabric-mc260102" }
 in-game-account-switcher-fabric-mc260200 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-fabric-mc260200" }
 in-game-account-switcher-fabric-mc260300 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-fabric-mc260300" }
-in-game-account-switcher-fabric-mc260400 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-fabric-mc260400" }
+in-game-account-switcher-fabric-mc260401 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-fabric-mc260401" }
 
 in-game-account-switcher-forge-mc11701 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-forge-mc11701" }
 in-game-account-switcher-forge-mc11802 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-forge-mc11802" }
@@ -339,7 +339,7 @@ in-game-account-switcher-neoforge-mc12111 = { module = "maven.modrinth:in-game-a
 in-game-account-switcher-neoforge-mc260102 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-neoforge-mc260102" }
 in-game-account-switcher-neoforge-mc260200 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-neoforge-mc260200" }
 in-game-account-switcher-neoforge-mc260300 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-neoforge-mc260300" }
-in-game-account-switcher-neoforge-mc260400 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-neoforge-mc260400" }
+in-game-account-switcher-neoforge-mc260401 = { module = "maven.modrinth:in-game-account-switcher", version.ref = "in-game-account-switcher-neoforge-mc260401" }
 
 modmenu-mc11404 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc11404" }
 modmenu-mc11502 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc11502" }
@@ -363,7 +363,7 @@ modmenu-mc12111 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc
 modmenu-mc260102 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc260102" }
 modmenu-mc260200 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc260200" }
 modmenu-mc260300 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc260300" }
-modmenu-mc260400 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc260400" }
+modmenu-mc260401 = { module = "maven.modrinth:modmenu", version.ref = "modmenu-mc260401" }
 
 badpackets-mc12006 = { module = "maven.modrinth:mafglib", version.ref = "badpackets-mc12006" }
 
@@ -389,7 +389,7 @@ malilib-mc12111 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc
 malilib-mc260102 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260102" }
 malilib-mc260200 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260200" }
 malilib-mc260300 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260300" }
-malilib-mc260400 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260400" }
+malilib-mc260401 = { module = "maven.modrinth:malilib", version.ref = "malilib-mc260401" }
 
 mafglib-mc11701 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc11701" }
 mafglib-mc11802 = { module = "maven.modrinth:mafglib", version.ref = "mafglib-mc11802" }

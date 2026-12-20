@@ -30,6 +30,7 @@ import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptionsBase;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Group;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import top.hendrixshen.magiclib.api.malilib.config.option.MagicIConfigBase;
@@ -60,14 +61,35 @@ public abstract class WidgetConfigOptionMixin extends WidgetConfigOptionBase<Gui
                 && ((WidgetListConfigOptionsAccessor) this.parent).magiclib$getParent() instanceof MagicConfigGui;
     }
 
+    // MaLiLib 0.31.1 changed addLabel's return type without changing its arguments.
+    @Group(name = "magiclib$configLabelText", min = 1, max = 1)
     @ModifyArg(
             method = "addConfigOption",
+            require = 0,
             at = @At(
                     value = "INVOKE",
                     target = "Lfi/dy/masa/malilib/gui/widgets/WidgetConfigOption;addLabel(IIIII[Ljava/lang/String;)V"
             )
     )
-    private String[] applyConfigLabelTextModifier(String[] originalLines, @Local(argsOnly = true) IConfigBase config) {
+    private String[] magiclib$modifyVoidLabel(String[] originalLines, @Local(argsOnly = true) IConfigBase config) {
+        return this.magiclib$applyConfigLabelTextModifier(originalLines, config);
+    }
+
+    @Group(name = "magiclib$configLabelText", min = 1, max = 1)
+    @ModifyArg(
+            method = "addConfigOption",
+            require = 0,
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lfi/dy/masa/malilib/gui/widgets/WidgetConfigOption;addLabel(IIIII[Ljava/lang/String;)Lfi/dy/masa/malilib/gui/widgets/WidgetLabel;"
+            )
+    )
+    private String[] magiclib$modifyReturningLabel(String[] originalLines, @Local(argsOnly = true) IConfigBase config) {
+        return this.magiclib$applyConfigLabelTextModifier(originalLines, config);
+    }
+
+    @Unique
+    private String[] magiclib$applyConfigLabelTextModifier(String[] originalLines, IConfigBase config) {
         if (!this.magiclib$isMagicGui() || !(config instanceof MagicIConfigBase) || originalLines == null) {
             return originalLines;
         }

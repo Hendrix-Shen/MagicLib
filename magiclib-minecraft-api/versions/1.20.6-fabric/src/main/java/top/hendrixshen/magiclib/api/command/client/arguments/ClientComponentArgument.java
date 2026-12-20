@@ -28,7 +28,7 @@ import java.util.concurrent.CompletableFuture;
  *
  * <li>mc1.14 ~ mc1.20.4: subproject 1.16.5 (main project)</li>
  * <li>mc1.20.5 ~ mc26.3: subproject 1.20.6        &lt;--------</li>
- * <li>mc26.4+          : subproject 26.4</li>
+ * <li>mc26.4+          : subproject 26.4.1</li>
  */
 public class ClientComponentArgument implements ArgumentType<Component> {
     private static final Collection<String> EXAMPLES = Arrays.asList("\"hello world\"", "'hello world'", "\"\"", "{text:\"hello world\"}", "[\"\"]");

@@ -30,7 +30,7 @@ import java.util.function.Predicate;
  *
  * <li>mc1.14 ~ mc1.18: subproject 1.16.5 (main project)</li>
  * <li>mc1.19 ~ mc26.3: subproject 1.19.2        &lt;--------</li>
- * <li>mc26.4+        : subproject 26.4</li>
+ * <li>mc26.4+        : subproject 26.4.1</li>
  */
 public class ClientItemPredicateArgument implements ArgumentType<ItemPredicateArgument.Result> {
     private static final Collection<String> EXAMPLES = Arrays.asList("stick", "minecraft:stick", "#stick", "#stick{foo=bar}");
