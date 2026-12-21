@@ -91,6 +91,9 @@ loom {
             mixinAuditClient {
                 inherit(client)
                 vmArgs("-Dmagiclib.debug.mixinAuditor.enable=true")
+                // Isolate Mixin Audit runtime mods
+                vmArgs("-Dfabric.debug.disableModIds=ias")
+                vmArgs("-Dfabric.debug.disableModIds=imblocker")
                 ideConfigGenerated(false)
                 runDir("run/client")
             }
