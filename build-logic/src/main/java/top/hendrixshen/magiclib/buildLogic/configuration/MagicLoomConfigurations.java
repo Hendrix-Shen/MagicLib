@@ -36,7 +36,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Path;
-import java.util.Date;
 import java.util.Locale;
 import java.util.Optional;
 import javax.inject.Inject;
@@ -177,30 +176,7 @@ public abstract class MagicLoomConfigurations implements Runnable {
         server.setRunDir("run/server");
         TaskProvider<RunGameTask> runServerTask = this.getTasks().named(LoomTasks.getRunConfigTaskName(server), RunGameTask.class);
 
-        // Agree eula before server init.
-        runServerTask.configure(task -> {
-            task.setDefaultCharacterEncoding("UTF-8");
-            task.getInputs().property("runDir", this.getProject().file(server.getRunDir()).toPath());
-
-            task.doFirst(t -> {
-                Path runDir = (Path) task.getInputs().getProperties().get("runDir");
-                File eula = runDir.resolve("eula.txt").toFile();
-
-                if (eula.exists()) {
-                    return;
-                }
-
-                boolean _b = eula.getParentFile().mkdirs();
-
-                try (PrintWriter writer = new PrintWriter(eula)) {
-                    writer.println("#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://account.mojang.com/documents/minecraft_eula).");
-                    writer.println("#" + new Date());
-                    writer.println("eula=true");
-                } catch (IOException e) {
-                    // ignore
-                }
-            });
-        });
+        runServerTask.configure(task -> task.setDefaultCharacterEncoding("UTF-8"));
     }
 
     private void setupMinecraftDependency(LoomGradleExtensionAPI loom) {

@@ -8,31 +8,14 @@ import org.jetbrains.annotations.NotNull;
 
 import net.fabricmc.loom.api.LoomGradleExtensionAPI;
 import net.fabricmc.loom.util.ModPlatform;
-import top.hendrixshen.magiclib.buildLogic.util.Util;
 
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class ProcessResourcesMCConfig extends ProcessResourcesConfig {
-    private static final Map<String, List<ModPlatform>> FILE_PATTERNS = Util.make(() -> {
-        Map<String, List<ModPlatform>> res = new HashMap<>();
-        List<ModPlatform> list = new ArrayList<>();
-        list.add(ModPlatform.FABRIC);
-        res.put("fabric.mod.json", list);
-        list = new ArrayList<>();
-        list.add(ModPlatform.FORGE);
-        list.add(ModPlatform.NEOFORGE);
-        res.put("META-INF", list);
-        res.put("META-INF/mods.toml", list);
-        list = new ArrayList<>();
-        list.add(ModPlatform.NEOFORGE);
-        res.put("META-INF/neoforge.mods.toml", list);
-        return res;
-    });
-
     private ModPlatform modPlatform;
 
     @Override
@@ -55,13 +38,21 @@ public class ProcessResourcesMCConfig extends ProcessResourcesConfig {
 
     @Override
     public void filesMatching(Project project, ProcessResources task) {
-        ProcessResourcesMCConfig.FILE_PATTERNS.forEach((pattern, platforms) -> {
-            if (platforms.stream().anyMatch(platform -> platform == this.modPlatform)) {
-                this.filesMatching(project, task, pattern);
-            } else {
-                task.exclude(pattern);
+        List<String> templates = ProcessResourcesConfig.modMetadataTemplates(this.modPlatform.id());
+        this.expandModMetadata(project, task, templates);
+
+        if (!this.modPlatform.isForgeLike()) {
+            task.exclude("META-INF");
+        }
+
+        // NeoForge's list is a superset of the Forge templates.
+        for (String template : Arrays.asList("fabric", "neoforge")) {
+            for (String pattern : ProcessResourcesConfig.modMetadataTemplates(template)) {
+                if (!templates.contains(pattern)) {
+                    task.exclude(pattern);
+                }
             }
-        });
+        }
     }
 
     @Override

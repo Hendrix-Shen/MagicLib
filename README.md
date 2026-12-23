@@ -32,6 +32,37 @@ To beat magic with magic :(
 
 ## Development
 
+### Gradle JVM and experimental target JDK selection
+
+Run Gradle with JDK 25 (`JAVA_HOME` on the command line, **Gradle JVM** in IntelliJ IDEA). Target JDK selection lets selected tasks prefer the JDK matching their subproject's Minecraft version, without changing the Gradle JVM or the compilation target. Enable each category independently by uncommenting its setting in `gradle.properties` or passing `-P<property>=true`:
+
+| Property                                | Tasks                                                     |
+|-----------------------------------------|-----------------------------------------------------------|
+| `magiclib.experimental.targetJdk.build` | Java compilation                                          |
+| `magiclib.experimental.targetJdk.run`   | Regular Loom runs, including client, server and data runs |
+| `magiclib.experimental.targetJdk.audit` | Mixin audit runs only                                     |
+
+| Minecraft version | Java version |
+|-------------------|--------------|
+| 26.1 and later    | 25           |
+| 1.20.5 to 1.21.x  | 21           |
+| 1.18 to 1.20.4    | 17           |
+| 1.17.x            | 16           |
+| Before 1.17       | 8            |
+
+The features default to off. When enabled, the project uses the matching `JAVA8_HOME`, `JAVA16_HOME`, `JAVA17_HOME`, `JAVA21_HOME`, or `JAVA25_HOME` exactly. Set the variable to the JDK home (not `bin`) in the shell or IntelliJ Gradle run configuration. If it is missing, invalid, or the wrong major version, project configuration warns before tasks execute and the enabled tasks fall back to Gradle's own JDK. Fallback is not a guarantee of compatibility: old Forge versions may still fail with JDK 25.
+
+For example, to audit Forge 1.17.1 with JDK 16 on Windows:
+
+```powershell
+$env:JAVA16_HOME = 'C:/Java/jdk-16'
+.\gradlew.bat --configure-on-demand '-Pmagiclib.experimental.targetJdk.audit=true' :magiclib-better-dev:better-dev-1.17.1-forge:runMixinAuditClient
+```
+
+On Linux or macOS, export `JAVA16_HOME` and use `./gradlew`. In IntelliJ, set both the environment variable and the `-P` argument on the Gradle run configuration. Gradle's `javaToolchains` reports discovered installations, but target JDK selection uses the named environment variable, not other discovered installations.
+
+For a versioned subproject, run `runMixinAuditClient` or `runMixinAuditServer` using its full Gradle task path. An early exit without an audit completion marker fails the task even if the game exits with code zero. If you agree to the [Minecraft EULA](https://aka.ms/MinecraftEULA), pass `-Pmagiclib.acceptMinecraftEula=true` to create or update `eula.txt` in the selected server run directory. This also works for `runServer`; without the flag, Gradle leaves the file alone.
+
 ### Support
 
 Current main development for Minecraft version: 1.16.5
@@ -61,6 +92,8 @@ And use `preprocess` to be compatible with all versions.
 - Minecraft 1.21.11
 - Minecraft 26.1.2
 - Minecraft 26.2
+- Minecraft 26.3
+- Minecraft 26.4.1
 
 ### Mappings
 

@@ -1,4 +1,6 @@
+import net.fabricmc.loom.configuration.ide.RunConfigSettings
 import net.fabricmc.loom.util.ModPlatform
+import top.hendrixshen.magiclib.buildLogic.configuration.MixinAuditRuns
 
 plugins {
     id("checkstyle")
@@ -84,6 +86,12 @@ dependencies {
     }
 }
 
+final List<String> clientWindowArgs = [
+        "--width", rootProject.getOrDefault("ow.game.window.width", "1920"),
+        "--height", rootProject.getOrDefault("ow.game.window.height", "1080"),
+        "--username", rootProject.getOrDefault("ow.game.username", "dev")
+]
+
 loom {
     accessWidenerPath.set(file("src/main/resources/${project.parent.property("mod.id")}.accesswidener"))
     enableTransitiveAccessWideners.set(false)
@@ -93,36 +101,8 @@ loom {
         isEnabled.set(false)
     }
 
-    runConfigs.named("client") {
-        programArgs([
-                "--width",
-                rootProject.getOrDefault("ow.game.window.width", "1920"),
-                "--height",
-                rootProject.getOrDefault("ow.game.window.height", "1080"),
-                "--username",
-                rootProject.getOrDefault("ow.game.username", "dev")
-        ])
-    }
-
-    if (fabricLike) {
-        runs {
-            mixinAuditClient {
-                inherit(client)
-                vmArgs("-Dmagiclib.debug.mixinAuditor.enable=true")
-                // Isolate Mixin Audit runtime mods
-                vmArgs("-Dfabric.debug.disableModIds=ias")
-                vmArgs("-Dfabric.debug.disableModIds=imblocker")
-                ideConfigGenerated(false)
-                runDir("run/client")
-            }
-
-            mixinAuditServer {
-                inherit(server)
-                vmArgs("-Dmagiclib.debug.mixinAuditor.enable=true")
-                ideConfigGenerated(false)
-                runDir("run/server")
-            }
-        }
+    runConfigs.named("client") { RunConfigSettings run ->
+        run.programArgs(clientWindowArgs)
     }
 }
 
@@ -246,7 +226,6 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
 
 [
         "runClient", "runServer",
-        "runMixinAuditClient", "runMixinAuditServer",
         "preprocessCode", "preprocessResources",
         "preprocessTestCode", "preprocessTestResources"
 ].forEach { taskName ->
@@ -256,3 +235,5 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
         }
     }
 }
+
+MixinAuditRuns.register(project)

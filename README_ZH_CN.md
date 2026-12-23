@@ -32,6 +32,37 @@
 
 ## 开发
 
+### Gradle JVM 与实验性目标 JDK 选择
+
+Gradle 本身 JDK 25（命令行设 `JAVA_HOME`，IntelliJ IDEA 设 **Gradle JVM**）。目标 JDK 选择让启用的任务优先使用与子项目 Minecraft 版本匹配的 JDK，不改变 Gradle JVM 或编译目标。可在 `gradle.properties` 中取消对应注释，或传入 `-P<属性>=true` 独立启用：
+
+| 属性                                    | 作用范围                                     |
+|-----------------------------------------|----------------------------------------------|
+| `magiclib.experimental.targetJdk.build` | Java 编译                                    |
+| `magiclib.experimental.targetJdk.run`   | 普通 Loom 运行，包括客户端、服务端和数据生成 |
+| `magiclib.experimental.targetJdk.audit` | 仅 Mixin 审计运行                            |
+
+| Minecraft 版本   | Java 版本 |
+|------------------|-----------|
+| 26.1 及以上      | 25        |
+| 1.20.5 到 1.21.x | 21        |
+| 1.18 到 1.20.4   | 17        |
+| 1.17.x           | 16        |
+| 低于 1.17        | 8         |
+
+此功能默认关闭。启用后，项目严格使用对应的 `JAVA8_HOME`、`JAVA16_HOME`、`JAVA17_HOME`、`JAVA21_HOME` 或 `JAVA25_HOME`。在终端或 IntelliJ Gradle 运行配置中把变量指向 JDK 根目录（不是 `bin`）。变量缺失、路径无效或主版本不符时，项目会在任务执行前告警，已启用的任务回退到 Gradle 自身的 JDK。回退不保证兼容：旧版 Forge 在 JDK 25 上仍可能无法启动。
+
+例如在 Windows 上使用 JDK 16 审计 Forge 1.17.1：
+
+```powershell
+$env:JAVA16_HOME = 'C:/Java/jdk-16'
+.\gradlew.bat --configure-on-demand '-Pmagiclib.experimental.targetJdk.audit=true' :magiclib-better-dev:better-dev-1.17.1-forge:runMixinAuditClient
+```
+
+Linux 或 macOS 上导出 `JAVA16_HOME` 后使用 `./gradlew`。在 IntelliJ 中，把环境变量和 `-P` 参数都加到 Gradle 运行配置里。Gradle 的 `javaToolchains` 可查看已发现的安装，但目标 JDK 选择只使用对应的环境变量，不会选用其他已发现的安装。
+
+请用版本子项目的完整 Gradle 任务路径运行 `runMixinAuditClient` 或 `runMixinAuditServer`。如果游戏在写入本次审计完成标记前退出，即使退出码为零，任务也会失败。如果你同意 [Minecraft EULA](https://aka.ms/MinecraftEULA)，传入 `-Pmagiclib.acceptMinecraftEula=true` 可在选定的服务端运行目录创建或更新 `eula.txt`，`runServer` 同样支持。不传参数时 Gradle 不改该文件。
+
 ### 支持
 
 当前主开发版本：1.16.5
@@ -61,6 +92,8 @@
 - Minecraft 1.21.11
 - Minecraft 26.1.2
 - Minecraft 26.2
+- Minecraft 26.3
+- Minecraft 26.4.1
 
 ### 混淆映射表
 

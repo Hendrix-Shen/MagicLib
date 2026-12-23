@@ -8,7 +8,10 @@ import org.gradle.language.jvm.tasks.ProcessResources;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ProcessResourcesConfig implements Plugin<Project> {
@@ -49,16 +52,25 @@ public class ProcessResourcesConfig implements Plugin<Project> {
     }
 
     public void filesMatching(Project project, ProcessResources task) {
-        switch (project.getName()) {
+        this.expandModMetadata(project, task, ProcessResourcesConfig.modMetadataTemplates(project.getName()));
+    }
+
+    protected final void expandModMetadata(Project project, ProcessResources task, List<String> templates) {
+        task.getInputs().property("modMetadataTemplates", templates);
+        templates.forEach(template -> this.filesMatching(project, task, template));
+    }
+
+    protected static List<String> modMetadataTemplates(String platform) {
+        switch (platform) {
             case "fabric":
-                this.filesMatching(project, task, "fabric.mod.json");
-                break;
+                return Collections.singletonList("fabric.mod.json");
             case "forge":
-                this.filesMatching(project, task, "META-INF/mods.toml");
-                break;
+                return Collections.singletonList("META-INF/mods.toml");
             case "neoforge":
-                this.filesMatching(project, task, "META-INF/neoforge.mods.toml");
-                break;
+                // NeoForge 1.20.2 still reads the Forge-era metadata file.
+                return Arrays.asList("META-INF/mods.toml", "META-INF/neoforge.mods.toml");
+            default:
+                return Collections.emptyList();
         }
     }
 

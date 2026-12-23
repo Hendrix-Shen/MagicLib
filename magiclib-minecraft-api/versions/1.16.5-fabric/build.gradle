@@ -1,4 +1,5 @@
 import net.fabricmc.loom.util.ModPlatform
+import top.hendrixshen.magiclib.buildLogic.configuration.MixinAuditRuns
 
 plugins {
     id("checkstyle")
@@ -86,26 +87,6 @@ loom {
         ])
     }
 
-    if (fabricLike) {
-        runs {
-            mixinAuditClient {
-                inherit(client)
-                vmArgs("-Dmagiclib.debug.mixinAuditor.enable=true")
-                // Isolate Mixin Audit runtime mods
-                vmArgs("-Dfabric.debug.disableModIds=ias")
-                vmArgs("-Dfabric.debug.disableModIds=imblocker")
-                ideConfigGenerated(false)
-                runDir("run/client")
-            }
-
-            mixinAuditServer {
-                inherit(server)
-                vmArgs("-Dmagiclib.debug.mixinAuditor.enable=true")
-                ideConfigGenerated(false)
-                runDir("run/server")
-            }
-        }
-    }
 }
 
 base {
@@ -228,7 +209,6 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
 
 [
         "runClient", "runServer",
-        "runMixinAuditClient", "runMixinAuditServer",
         "preprocessCode", "preprocessResources",
         "preprocessTestCode", "preprocessTestResources"
 ].forEach { taskName ->
@@ -238,3 +218,5 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
         }
     }
 }
+
+MixinAuditRuns.register(project)
