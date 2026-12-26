@@ -8,9 +8,11 @@ import com.google.common.collect.Queues;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import lombok.Getter;
@@ -48,6 +50,8 @@ import java.util.stream.Collectors;
 
 //#if MC >= 26.4
 //$$ import carpet.utils.CommandHelper;
+//$$ import net.minecraft.commands.arguments.StringArgument;
+//$$ import net.minecraft.commands.suggestions.SuggestionProviders;
 //#endif
 
 //#if MC > 11903
@@ -257,49 +261,89 @@ public class WrappedSettingManager extends SettingsManager {
         }
 
         LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal(this.identifier)
+                //#if MC >= 26.4
+                //$$ .requires(CommandHelper.commandPermission(this::getSettingsManagerPermissionLevel))
+                //#else
                 .requires(player -> WrappedSettingManager.canUseCommand(player, this.getSettingsManagerPermissionLevel()))
+                //#endif
                 .executes(c -> this.displayMainMenu(c.getSource()))
                 .then(Commands.literal("list")
                         .executes(c -> this.listAllSettings(c.getSource()))
                         .then(Commands.literal("default")
                                 .executes(c -> this.listDefaultSettings(c.getSource())))
-                        .then(Commands.argument("tags", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(this.getCategories().stream()
-                                        .filter(category -> this.getRuleOptionByCategory(category).stream().anyMatch(RuleOption::isEnabled)), b))
+                        .then(WrappedSettingManager.wordArgument("tags")
+                                .suggests(WrappedSettingManager.serverSuggestions((c, b) -> SharedSuggestionProvider.suggest(this.getCategories().stream()
+                                        .filter(category -> this.getRuleOptionByCategory(category).stream().anyMatch(RuleOption::isEnabled)), b)))
                                 .executes(c -> this.listTagSettings(c.getSource(), StringArgumentType.getString(c, "tags")))))
                 .then(Commands.literal("removeDefault")
+                        //#if MC >= 26.4
+                        //$$ .requires(CommandHelper.requireCondition(() -> !this.locked()))
+                        //#else
                         .requires(s -> !this.locked())
-                        .then(Commands.argument("rule", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(this.OPTIONS.values().stream()
-                                        .filter(RuleOption::isEnabled).map(RuleOption::getName), b))
+                        //#endif
+                        .then(WrappedSettingManager.wordArgument("rule")
+                                .suggests(WrappedSettingManager.serverSuggestions((c, b) -> SharedSuggestionProvider.suggest(this.OPTIONS.values().stream()
+                                        .filter(RuleOption::isEnabled).map(RuleOption::getName), b)))
                                 .executes(c -> this.removeDefault(c.getSource(), this.getRuleOption(c)))))
                 .then(Commands.literal("setDefault")
+                        //#if MC >= 26.4
+                        //$$ .requires(CommandHelper.requireCondition(() -> !this.locked()))
+                        //#else
                         .requires(s -> !this.locked())
-                        .then(Commands.argument("rule", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(this.OPTIONS.values().stream()
-                                        .filter(RuleOption::isEnabled).map(RuleOption::getName), b))
-                                .then(Commands.argument("value", StringArgumentType.greedyString())
-                                        .suggests(this::getRuleOptionSuggestion)
+                        //#endif
+                        .then(WrappedSettingManager.wordArgument("rule")
+                                .suggests(WrappedSettingManager.serverSuggestions((c, b) -> SharedSuggestionProvider.suggest(this.OPTIONS.values().stream()
+                                        .filter(RuleOption::isEnabled).map(RuleOption::getName), b)))
+                                .then(WrappedSettingManager.greedyStringArgument("value")
+                                        .suggests(WrappedSettingManager.serverSuggestions(this::getRuleOptionSuggestion))
                                         .executes(c -> this.setDefault(c.getSource(), this.getRuleOption(c), StringArgumentType.getString(c, "value"))))))
-                .then(Commands.argument("rule", StringArgumentType.word())
-                        .suggests((c, b) -> SharedSuggestionProvider.suggest(this.OPTIONS.values().stream()
-                                .filter(RuleOption::isEnabled).map(RuleOption::getName), b))
-                        .then(Commands.argument("value", StringArgumentType.greedyString())
+                .then(WrappedSettingManager.wordArgument("rule")
+                        .suggests(WrappedSettingManager.serverSuggestions((c, b) -> SharedSuggestionProvider.suggest(this.OPTIONS.values().stream()
+                                .filter(RuleOption::isEnabled).map(RuleOption::getName), b)))
+                        .then(WrappedSettingManager.greedyStringArgument("value")
+                                //#if MC >= 26.4
+                                //$$ .requires(CommandHelper.requireCondition(() -> !this.locked()))
+                                //#else
                                 .requires(s -> !this.locked())
-                                .suggests(this::getRuleOptionSuggestion)
+                                //#endif
+                                .suggests(WrappedSettingManager.serverSuggestions(this::getRuleOptionSuggestion))
                                 .executes(c -> this.setRule(c.getSource(), this.getRuleOption(c), StringArgumentType.getString(c, "value"))))
                         .executes(c -> this.displayRuleMenu(c.getSource(), this.getRuleOption(c))))
                 .then(Commands.literal("search")
-                        .then(Commands.argument("search", StringArgumentType.greedyString())
+                        .then(WrappedSettingManager.greedyStringArgument("search")
                                 .executes(c -> this.searchRule(c.getSource(), StringArgumentType.getString(c, "search")))));
         dispatcher.register(command);
     }
 
-    private @Nullable CompletableFuture<Suggestions> getRuleOptionSuggestion(CommandContext<CommandSourceStack> ctx,
+    private static RequiredArgumentBuilder<CommandSourceStack, String> wordArgument(String name) {
+        //#if MC >= 26.4
+        //$$ return Commands.argument(name, StringArgument.word());
+        //#else
+        return Commands.argument(name, StringArgumentType.word());
+        //#endif
+    }
+
+    private static RequiredArgumentBuilder<CommandSourceStack, String> greedyStringArgument(String name) {
+        //#if MC >= 26.4
+        //$$ return Commands.argument(name, StringArgument.greedyString());
+        //#else
+        return Commands.argument(name, StringArgumentType.greedyString());
+        //#endif
+    }
+
+    private static SuggestionProvider<CommandSourceStack> serverSuggestions(RuleSuggestions provider) {
+        //#if MC >= 26.4
+        //$$ return SuggestionProviders.serverOnly((server, context, builder) -> provider.getSuggestions(context, builder));
+        //#else
+        return provider::getSuggestions;
+        //#endif
+    }
+
+    private @Nullable CompletableFuture<Suggestions> getRuleOptionSuggestion(CommandContext<?> ctx,
                                                                              SuggestionsBuilder suggestionsBuilder)
             throws CommandSyntaxException {
-        RuleOption ruleOption = this.getRuleOption(ctx);
-        return ruleOption.isEnabled() ? SharedSuggestionProvider.suggest(this.getRuleOption(ctx)
+        RuleOption ruleOption = this.getRuleOptionFromContext(ctx);
+        return ruleOption.isEnabled() ? SharedSuggestionProvider.suggest(ruleOption
                 .getOptions().stream()
                 .sorted()
                 .collect(Collectors.toList()), suggestionsBuilder) : null;
@@ -319,6 +363,10 @@ public class WrappedSettingManager extends SettingsManager {
     }
 
     public RuleOption getRuleOption(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        return this.getRuleOptionFromContext(ctx);
+    }
+
+    private RuleOption getRuleOptionFromContext(CommandContext<?> ctx) throws CommandSyntaxException {
         String ruleName = StringArgumentType.getString(ctx, "rule");
         RuleOption ruleOption = this.getRuleOption(ruleName);
 
@@ -328,6 +376,12 @@ public class WrappedSettingManager extends SettingsManager {
         }
 
         return ruleOption;
+    }
+
+    @FunctionalInterface
+    private interface RuleSuggestions {
+        CompletableFuture<Suggestions> getSuggestions(CommandContext<?> context, SuggestionsBuilder builder)
+                throws CommandSyntaxException;
     }
 
     public RuleOption getRuleOption(ParsedRule<?> carpetRule) {
