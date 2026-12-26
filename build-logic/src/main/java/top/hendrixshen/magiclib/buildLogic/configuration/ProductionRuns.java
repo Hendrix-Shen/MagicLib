@@ -56,12 +56,14 @@ public final class ProductionRuns {
         String group = project.getRootProject().property("mod.id").toString();
         Directory clientDir = project.getLayout().getProjectDirectory().dir("run/productionClient");
         Directory serverDir = project.getLayout().getProjectDirectory().dir("run/productionServer");
+        int minecraftVersion = MagicLoomExtension.get(project).getProjectDetail().get().getMinecraftVersionNumber();
 
         project.getTasks().register("runProductionClient", SharedAssetsClientRunTask.class, task -> {
             task.setGroup(group);
             task.setDescription("Runs the Fabric client with the packaged mod.");
             task.getRunDir().set(clientDir);
             task.getProgramArgs().addAll(clientArgs);
+            task.doFirst(run -> ClientOptionsPreset.write(((SharedAssetsClientRunTask) run).getRunDir().get().getAsFile().toPath(), minecraftVersion));
         });
         project.getTasks().register("runProductionServer", ServerProductionRunTask.class, task -> {
             task.setGroup(group);

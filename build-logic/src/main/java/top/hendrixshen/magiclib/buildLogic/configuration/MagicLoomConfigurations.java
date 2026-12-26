@@ -33,10 +33,6 @@ import top.hendrixshen.magiclib.buildLogic.SharedConstants.ConfigurationNames;
 import top.hendrixshen.magiclib.buildLogic.util.ProjectDetail;
 
 import java.io.File;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.nio.file.Path;
-import java.util.Locale;
 import java.util.Optional;
 import javax.inject.Inject;
 
@@ -132,40 +128,11 @@ public abstract class MagicLoomConfigurations implements Runnable {
         client.vmArg("-Dmagiclib.dev.qol.dfu.destroy=true");
         client.setRunDir("run/client");
         TaskProvider<RunGameTask> runClientTask = this.getTasks().named(LoomTasks.getRunConfigTaskName(client), RunGameTask.class);
+        int minecraftVersion = this.projectDetail.getMinecraftVersionNumber();
         runClientTask.configure(task -> {
             task.setDefaultCharacterEncoding("UTF-8");
-            task.getInputs().property("runDir", this.getProject().file(client.getRunDir()).toPath());
-
-            task.doFirst(t -> {
-                Path runDir = (Path) task.getInputs().getProperties().get("runDir");
-                boolean _b = runDir.resolve("configs").toFile().mkdirs();
-                File options = runDir.resolve("options.txt").toFile();
-
-                if (options.exists()) {
-                    return;
-                }
-
-                _b = options.getParentFile().mkdirs();
-
-                try (PrintWriter writer = new PrintWriter(options)) {
-                    writer.println("autoJump:false");
-                    writer.println("enableVsync:false");
-                    writer.println("forceUnicodeFont:true");
-                    writer.println("fov:1.0");
-
-                    if (this.projectDetail.getMinecraftVersionNumber() < 1_19_00) {
-                        writer.println("gamma:16.0");
-                    }
-
-                    writer.println("guiScale:3");
-                    writer.println("lang:" + Locale.getDefault().toString().toLowerCase());
-                    writer.println("maxFps:260");
-                    writer.println("renderDistance:10");
-                    writer.println("soundCategory_master:0.0");
-                } catch (IOException e) {
-                    // ignore
-                }
-            });
+            File runDir = this.getProject().file(client.getRunDir());
+            task.doFirst(ignored -> ClientOptionsPreset.write(runDir.toPath(), minecraftVersion));
         });
 
         // Setup server default settings.

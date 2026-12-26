@@ -13,6 +13,8 @@ import net.fabricmc.loom.configuration.ide.RunConfigSettings;
 import net.fabricmc.loom.task.LoomTasks;
 import net.fabricmc.loom.task.RunGameTask;
 
+import top.hendrixshen.magiclib.buildLogic.MagicLoomExtension;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -71,6 +73,7 @@ public final class MixinAuditRuns {
         });
         File marker = project.getLayout().getBuildDirectory().file("mixinAudit/" + side + ".complete").get().getAsFile();
         String group = project.getRootProject().property("mod.id").toString();
+        int minecraftVersion = MagicLoomExtension.get(project).getProjectDetail().get().getMinecraftVersionNumber();
 
         project.getTasks().named(LoomTasks.getRunConfigTaskName(config), RunGameTask.class, task -> {
             task.setGroup(group);
@@ -84,6 +87,12 @@ public final class MixinAuditRuns {
             }
 
             task.doFirst(ignored -> MixinAuditRuns.prepareMarker(marker));
+
+            if ("client".equals(side)) {
+                File runDir = project.file(config.getRunDir());
+                task.doFirst(ignored -> ClientOptionsPreset.write(runDir.toPath(), minecraftVersion));
+            }
+
             task.doLast(ignored -> {
                 if (!marker.isFile()) {
                     throw new GradleException("Minecraft exited before completing the " + side + " Mixin audit. Check the game log for the cause.");
