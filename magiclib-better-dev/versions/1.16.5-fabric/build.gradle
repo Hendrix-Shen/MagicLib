@@ -1,6 +1,7 @@
 import net.fabricmc.loom.configuration.ide.RunConfigSettings
 import net.fabricmc.loom.util.ModPlatform
 import top.hendrixshen.magiclib.buildLogic.configuration.MixinAuditRuns
+import top.hendrixshen.magiclib.buildLogic.configuration.ProductionRuns
 
 plugins {
     id("checkstyle")
@@ -59,6 +60,8 @@ def deps = [
         ["autoRuntimeOnly", "imblocker-original-${modPlatform.id()}"      , forgeLike || fabricLike && mcVersion > 11605, true , { transitive = false }]
 ]
 
+final List<Dependency> productionMods = []
+
 dependencies {
     // Lombok
     compileOnly(libs.lombok)
@@ -82,6 +85,10 @@ dependencies {
 
         if (shouldResolve) {
             add(configurationName, dep, closure)
+
+            if (modPlatform == ModPlatform.FABRIC) {
+                productionMods.add(dep.get().copy())
+            }
         }
     }
 }
@@ -237,3 +244,4 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
 }
 
 MixinAuditRuns.register(project)
+ProductionRuns.register(project, [], *productionMods)

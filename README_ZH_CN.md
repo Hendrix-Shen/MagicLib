@@ -36,11 +36,11 @@
 
 Gradle 本身 JDK 25（命令行设 `JAVA_HOME`，IntelliJ IDEA 设 **Gradle JVM**）。目标 JDK 选择让启用的任务优先使用与子项目 Minecraft 版本匹配的 JDK，不改变 Gradle JVM 或编译目标。可在 `gradle.properties` 中取消对应注释，或传入 `-P<属性>=true` 独立启用：
 
-| 属性                                    | 作用范围                                     |
-|-----------------------------------------|----------------------------------------------|
-| `magiclib.experimental.targetJdk.build` | Java 编译                                    |
-| `magiclib.experimental.targetJdk.run`   | 普通 Loom 运行，包括客户端、服务端和数据生成 |
-| `magiclib.experimental.targetJdk.audit` | 仅 Mixin 审计运行                            |
+| 属性                                    | 作用范围                                 |
+|-----------------------------------------|------------------------------------------|
+| `magiclib.experimental.targetJdk.build` | Java 编译                                |
+| `magiclib.experimental.targetJdk.run`   | 普通 Loom 运行、数据生成和生产态双端运行 |
+| `magiclib.experimental.targetJdk.audit` | 仅 Mixin 审计运行                        |
 
 | Minecraft 版本   | Java 版本 |
 |------------------|-----------|

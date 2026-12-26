@@ -36,11 +36,11 @@ To beat magic with magic :(
 
 Run Gradle with JDK 25 (`JAVA_HOME` on the command line, **Gradle JVM** in IntelliJ IDEA). Target JDK selection lets selected tasks prefer the JDK matching their subproject's Minecraft version, without changing the Gradle JVM or the compilation target. Enable each category independently by uncommenting its setting in `gradle.properties` or passing `-P<property>=true`:
 
-| Property                                | Tasks                                                     |
-|-----------------------------------------|-----------------------------------------------------------|
-| `magiclib.experimental.targetJdk.build` | Java compilation                                          |
-| `magiclib.experimental.targetJdk.run`   | Regular Loom runs, including client, server and data runs |
-| `magiclib.experimental.targetJdk.audit` | Mixin audit runs only                                     |
+| Property                                | Tasks                                                                |
+|-----------------------------------------|----------------------------------------------------------------------|
+| `magiclib.experimental.targetJdk.build` | Java compilation                                                     |
+| `magiclib.experimental.targetJdk.run`   | Regular Loom runs, including production client, server and data runs |
+| `magiclib.experimental.targetJdk.audit` | Mixin audit runs only                                                |
 
 | Minecraft version | Java version |
 |-------------------|--------------|

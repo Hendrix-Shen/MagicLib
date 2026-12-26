@@ -1,5 +1,6 @@
 import net.fabricmc.loom.util.ModPlatform
 import top.hendrixshen.magiclib.buildLogic.configuration.MixinAuditRuns
+import top.hendrixshen.magiclib.buildLogic.configuration.ProductionRuns
 
 plugins {
     id("checkstyle")
@@ -220,3 +221,4 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
 }
 
 MixinAuditRuns.register(project)
+ProductionRuns.register(project, [betterDev])

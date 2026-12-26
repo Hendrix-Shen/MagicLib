@@ -5,6 +5,7 @@ import org.gradle.api.Project;
 import org.gradle.api.internal.provider.PropertyFactory;
 import org.gradle.api.tasks.compile.JavaCompile;
 import org.gradle.internal.jvm.inspection.JavaInstallationCapability;
+import org.gradle.jvm.toolchain.JavaLauncher;
 import org.gradle.jvm.toolchain.internal.DefaultToolchainJavaCompiler;
 import org.gradle.jvm.toolchain.internal.DefaultToolchainJavaLauncher;
 import org.gradle.jvm.toolchain.internal.JavaCompilerFactory;
@@ -15,6 +16,7 @@ import org.gradle.jvm.toolchain.internal.SpecificInstallationToolchainSpec;
 import net.fabricmc.loom.api.LoomGradleExtensionAPI;
 import net.fabricmc.loom.task.LoomTasks;
 import net.fabricmc.loom.task.RunGameTask;
+import net.fabricmc.loom.task.prod.AbstractProductionRunTask;
 
 import top.hendrixshen.magiclib.buildLogic.MagicLoomExtension;
 
@@ -66,12 +68,18 @@ public abstract class MagicLoomTasks implements Runnable {
             });
         }
 
+        JavaLauncher targetLauncher = toolchain != null && (run || audit) ? new DefaultToolchainJavaLauncher(toolchain) : null;
+
+        if (run && targetLauncher != null) {
+            project.getTasks().withType(AbstractProductionRunTask.class).configureEach(task -> task.getJavaLauncher().set(targetLauncher));
+        }
+
         LoomGradleExtensionAPI loom = project.getExtensions().getByType(LoomGradleExtensionAPI.class);
         project.getTasks().withType(RunGameTask.class).configureEach(task -> {
             boolean auditTask = task.getName().startsWith("runMixinAudit");
 
-            if (toolchain != null && (auditTask ? audit : run)) {
-                task.getJavaLauncher().set(new DefaultToolchainJavaLauncher(toolchain));
+            if (targetLauncher != null && (auditTask ? audit : run)) {
+                task.getJavaLauncher().set(targetLauncher);
             }
 
             if (acceptEula) {

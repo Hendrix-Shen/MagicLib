@@ -1,5 +1,6 @@
 import net.fabricmc.loom.util.ModPlatform
 import top.hendrixshen.magiclib.buildLogic.configuration.MixinAuditRuns
+import top.hendrixshen.magiclib.buildLogic.configuration.ProductionRuns
 
 plugins {
     id("checkstyle")
@@ -255,3 +256,11 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
 }
 
 MixinAuditRuns.register(project)
+
+if (modPlatform == ModPlatform.FABRIC) {
+    VersionCatalog modCatalog = catalogsExtension.named("mods")
+    MinimalExternalModuleDependency malilibMod = modCatalog.findLibrary("malilib-mc${mcVersion}").orElseThrow().get()
+    // MaLiLib declares dependencies on Fabric API modules in its Fabric metadata.
+    MinimalExternalModuleDependency fabricApi = modCatalog.findLibrary("fabric-mc${mcVersion}").orElseThrow().get()
+    ProductionRuns.register(project, [mcAPI, betterDev], malilibMod, fabricApi)
+}
