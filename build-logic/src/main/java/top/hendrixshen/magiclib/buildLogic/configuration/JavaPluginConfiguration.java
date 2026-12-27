@@ -33,24 +33,9 @@ public abstract class JavaPluginConfiguration implements Runnable {
 
     private void configureJavaExtension() {
         JavaPluginExtension java = this.getProject().getExtensions().getByType(JavaPluginExtension.class);
-        int mcVersion = this.projectDetail.getMinecraftVersionNumber();
-
-        if (mcVersion >= 26_01_00) {
-            java.setSourceCompatibility(JavaVersion.VERSION_25);
-            java.setTargetCompatibility(JavaVersion.VERSION_25);
-        } else if (mcVersion >= 1_20_05) {
-            java.setSourceCompatibility(JavaVersion.VERSION_21);
-            java.setTargetCompatibility(JavaVersion.VERSION_21);
-        } else if (mcVersion >= 1_18_00) {
-            java.setSourceCompatibility(JavaVersion.VERSION_17);
-            java.setTargetCompatibility(JavaVersion.VERSION_17);
-        } else if (mcVersion >= 1_17_00) {
-            java.setSourceCompatibility(JavaVersion.VERSION_16);
-            java.setTargetCompatibility(JavaVersion.VERSION_16);
-        } else {
-            java.setSourceCompatibility(JavaVersion.VERSION_1_8);
-            java.setTargetCompatibility(JavaVersion.VERSION_1_8);
-        }
+        JavaVersion target = JavaVersion.toVersion(JavaPluginConfiguration.getTargetJava(this.projectDetail));
+        java.setSourceCompatibility(target);
+        java.setTargetCompatibility(target);
 
         java.withSourcesJar();
         java.withJavadocJar();
@@ -58,23 +43,31 @@ public abstract class JavaPluginConfiguration implements Runnable {
 
     private void configureJavaCompileTask(JavaCompile task) {
         task.getOptions().setEncoding("UTF-8");
-        int mcVersion = this.projectDetail.getMinecraftVersionNumber();
+        int target = JavaPluginConfiguration.getTargetJava(this.projectDetail);
+        task.getOptions().getRelease().convention(target);
 
-        if (mcVersion >= 26_01_00) {
-            task.getOptions().getRelease().set(25);
-        } else if (mcVersion >= 1_20_05) {
-            task.getOptions().getRelease().set(21);
-        } else if (mcVersion >= 1_18_00) {
-            task.getOptions().getRelease().set(17);
-        } else if (mcVersion >= 1_17_00) {
-            task.getOptions().getRelease().set(16);
-        } else {
-            task.getOptions().getRelease().set(8);
+        if (target == 8) {
             // suppressed "source/target value 8 is obsolete and will be removed in a future release"
             task.getOptions().getCompilerArgs().add("-Xlint:-options");
         }
 
         task.getOptions().getCompilerArgs().add("-Xlint:deprecation");
         task.getOptions().getCompilerArgs().add("-Xlint:unchecked");
+    }
+
+    static int getTargetJava(ProjectDetail detail) {
+        int mcVersion = detail.getMinecraftVersionNumber();
+
+        if (mcVersion >= 26_01_00) {
+            return 25;
+        } else if (mcVersion >= 1_20_05) {
+            return 21;
+        } else if (mcVersion >= 1_18_00) {
+            return 17;
+        } else if (mcVersion >= 1_17_00) {
+            return 16;
+        }
+
+        return 8;
     }
 }

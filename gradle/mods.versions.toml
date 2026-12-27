@@ -23,9 +23,6 @@ carpet-mc260200 = "26.2+v260616"
 carpet-mc260300 = "26.3+v261008"
 carpet-mc260401 = "26.4+v261209"
 
-cloth-config-fabric-mc260401 = "26.4.173+fabric"
-cloth-config-neoforge-mc260401 = "26.4.173+neoforge"
-
 fabric-mc11404 = "0.28.5+1.14"
 fabric-mc11502 = "0.28.5+1.15"
 fabric-mc11605 = "0.42.0+1.16"
@@ -224,9 +221,6 @@ carpet-mc260102 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260
 carpet-mc260200 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260200" }
 carpet-mc260300 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260300" }
 carpet-mc260401 = { module = "carpet:fabric-carpet", version.ref = "carpet-mc260401" }
-
-cloth-config-fabric-mc260401 = { module = "maven.modrinth:cloth-config", version.ref = "cloth-config-fabric-mc260401" }
-cloth-config-neoforge-mc260401 = { module = "maven.modrinth:cloth-config", version.ref = "cloth-config-neoforge-mc260401" }
 
 fabric-mc11404 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc11404" }
 fabric-mc11502 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-mc11502" }

@@ -1,4 +1,7 @@
+import net.fabricmc.loom.configuration.ide.RunConfigSettings
 import net.fabricmc.loom.util.ModPlatform
+import top.hendrixshen.magiclib.buildLogic.configuration.MixinAuditRuns
+import top.hendrixshen.magiclib.buildLogic.configuration.ProductionRuns
 
 plugins {
     id("checkstyle")
@@ -54,10 +57,10 @@ def deps = [
         ["autoApi"        , "modmenu"                                     , fabricLike                                  , true , { transitive = false }],
         ["autoRuntimeOnly", "in-game-account-switcher-${modPlatform.id()}", true                                        , true , { transitive = false }],
         ["autoRuntimeOnly", "imblocker"                                   , fabricLike && mcVersion < 11700             , true, { transitive = false }],
-        ["autoRuntimeOnly", "imblocker-original-${modPlatform.id()}"      , forgeLike || fabricLike && mcVersion > 11605, true , { transitive = false }],
-        // IMBlocker's optional Cloth Config integration is force-loaded by the Mixin audit.
-        ["autoRuntimeOnly", "cloth-config-${modPlatform.id()}"            , mcVersion >= 260400                           , true , { transitive = false }]
+        ["autoRuntimeOnly", "imblocker-original-${modPlatform.id()}"      , forgeLike || fabricLike && mcVersion > 11605, true , { transitive = false }]
 ]
+
+final List<Dependency> productionMods = []
 
 dependencies {
     // Lombok
@@ -82,9 +85,19 @@ dependencies {
 
         if (shouldResolve) {
             add(configurationName, dep, closure)
+
+            if (modPlatform == ModPlatform.FABRIC) {
+                productionMods.add(dep.get().copy())
+            }
         }
     }
 }
+
+final List<String> clientWindowArgs = [
+        "--width", rootProject.getOrDefault("ow.game.window.width", "1920"),
+        "--height", rootProject.getOrDefault("ow.game.window.height", "1080"),
+        "--username", rootProject.getOrDefault("ow.game.username", "dev")
+]
 
 loom {
     accessWidenerPath.set(file("src/main/resources/${project.parent.property("mod.id")}.accesswidener"))
@@ -95,33 +108,8 @@ loom {
         isEnabled.set(false)
     }
 
-    runConfigs.named("client") {
-        programArgs([
-                "--width",
-                rootProject.getOrDefault("ow.game.window.width", "1920"),
-                "--height",
-                rootProject.getOrDefault("ow.game.window.height", "1080"),
-                "--username",
-                rootProject.getOrDefault("ow.game.username", "dev")
-        ])
-    }
-
-    if (fabricLike) {
-        runs {
-            mixinAuditClient {
-                inherit(client)
-                vmArgs("-Dmagiclib.debug.mixinAuditor.enable=true")
-                ideConfigGenerated(false)
-                runDir("run/client")
-            }
-
-            mixinAuditServer {
-                inherit(server)
-                vmArgs("-Dmagiclib.debug.mixinAuditor.enable=true")
-                ideConfigGenerated(false)
-                runDir("run/server")
-            }
-        }
+    runConfigs.named("client") { RunConfigSettings run ->
+        run.programArgs(clientWindowArgs)
     }
 }
 
@@ -245,7 +233,6 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
 
 [
         "runClient", "runServer",
-        "runMixinAuditClient", "runMixinAuditServer",
         "preprocessCode", "preprocessResources",
         "preprocessTestCode", "preprocessTestResources"
 ].forEach { taskName ->
@@ -255,3 +242,6 @@ tasks.register("cleanJar", Delete.class) { Delete cleanTask ->
         }
     }
 }
+
+MixinAuditRuns.register(project)
+ProductionRuns.register(project, [], *productionMods)

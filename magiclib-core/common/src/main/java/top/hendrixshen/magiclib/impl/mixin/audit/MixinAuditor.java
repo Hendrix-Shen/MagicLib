@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 import top.hendrixshen.magiclib.MagicLib;
 import top.hendrixshen.magiclib.MagicLibProperties;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MixinAuditor {
@@ -38,7 +41,7 @@ public class MixinAuditor {
         }
 
         MagicLib.getLogger().info("Triggered mixin audit.");
-        boolean status = MixinAuditor.runMixinAuditImpl();
+        boolean status = MixinAuditor.runMixinAuditImpl() && MixinAuditor.recordCompletion();
         boolean exit;
 
         switch (ExitMode.get()) {
@@ -58,6 +61,23 @@ public class MixinAuditor {
         if (exit) {
             // Bypass shutdown hook.
             Runtime.getRuntime().halt(status ? 0 : MixinAuditor.getFailCode());
+        }
+    }
+
+    private static boolean recordCompletion() {
+        // The Gradle audit task uses this optional marker to distinguish early exit from success.
+        String marker = System.getProperty("magiclib.debug.mixinAuditor.completionMarker");
+
+        if (marker == null) {
+            return true;
+        }
+
+        try {
+            Files.createFile(Paths.get(marker));
+            return true;
+        } catch (IOException e) {
+            MagicLib.getLogger().error("Could not record mixin audit completion.", e);
+            return false;
         }
     }
 
