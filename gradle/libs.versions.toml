@@ -9,7 +9,7 @@ yamlang = { id = "me.fallenbreath.yamlang", version.ref = "yamlang" }
 
 [versions]
 asm = "9.11.1"
-checkstyle = "14.5.0"
+checkstyle = "14.6.0"
 commons-lang3 = "3.22.0"
 essential-loom = "1.15.54"
 fabric-loader = "0.20.1"
